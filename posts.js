@@ -1,11 +1,34 @@
 // posts.js
 // Exposed globally without ES modules
-window.POSTS = [
+window.POSTS = [    {
+        title: "Ecko's Hub",
+        desc: "A new experience being created by Eternal Creations in collaboration with Eckosoldier.",
+        img: "assets/portfolio/eternal_creations/eckos-hub.png",
+        category: "commercial",
+        company: "Eternal Creations",
+        status: "In development",
+        tags: ["Collaboration", "Minecraft Experience"],
+        role: "Development as part of Eternal Creations.",
+        links: [],
+        videos: []
+    },
+    {
+        title: "Archie's Dinos",
+        desc: "A dinosaur experience coming soon to both Minecraft Java Edition and Bedrock Edition.",
+        img: "assets/portfolio/eternal_creations/archies-dinos.jpg",
+        category: "commercial",
+        company: "Eternal Creations",
+        status: "Coming soon",
+        tags: ["Java Edition", "Bedrock Edition"],
+        role: "Project contributor.",
+        links: [],
+        videos: []
+    },
 
     {
         title: "Realism Reimagined",
         desc: "Rediscover every block with beautifully crafted 32× HD textures. Enhanced terrain generation, animated foliage, and stunning visual effects bring every biome to life.",
-        img: "assets/portfolio/post11.png",
+        img: "assets/portfolio/eternal_creations/post11.png",
         category: "commercial",
         role: "Bug Fixes – Post-production",
         links: [
@@ -19,7 +42,7 @@ window.POSTS = [
     {
         title: "Chroma Visuals",
         desc: "Transform your Minecraft world with Chroma Visuals — a Vibrant Visuals pack that turns every biome into a living, breathing masterpiece of color and light.",
-        img: "assets/portfolio/post10.png",
+        img: "assets/portfolio/eternal_creations/post10.png",
         category: "commercial",
         role: "Bug Fixes – Post-production",
         links: [
@@ -33,7 +56,7 @@ window.POSTS = [
     {
         title: "Survival Essentials",
         desc: "Amplify your survival experience with new mobs, custom blocks, and epic expansions. Face down powerful bosses, gear up with fresh tools and armor, and explore dungeons teeming with treasure! Take on villager quests, uncover hidden structures, and forge the ultimate survival loadout. With Survival Essentials, every adventure promises excitement and discovery.",
-        img: "assets/portfolio/post9.png",
+        img: "assets/portfolio/eternal_creations/post9.png",
         category: "commercial",
         role: "Bug Fixes – Post-production",
         links: [
@@ -47,7 +70,7 @@ window.POSTS = [
     {
         title: "Item Physics & More Add-On",
         desc: "Add motion to your world with Physics Add-On: realistic items, falling trees, clean mob deaths, and debris-tunable in settings",
-        img: "assets/portfolio/post8.png",
+        img: "assets/portfolio/eternal_creations/post8.png",
         category: "commercial",
         role: "Script API systems, 3D item mechanics, death and animation mechanics, gameplay logic, debugging, user interface, precise tree-felling system.",
         links: [
@@ -61,7 +84,7 @@ window.POSTS = [
     {
         title: "Vibrant Adventures",
         desc: "Step into a radiant world crafted to celebrate Minecraft’s Vibrant Visuals. From lush landscapes to glowing caves, every corner bursts with light, color, and discovery.",
-        img: "assets/portfolio/post4.png",
+        img: "assets/portfolio/eternal_creations/post4.png",
         category: "commercial",
         role: "Content implementation, gameplay logic, testing, production support, mini-game and quest systems, interactive NPCs.",
         links: [
@@ -74,7 +97,7 @@ window.POSTS = [
     {
         title: "BiomeCraft",
         desc: "Expand your world with BiomeCraft’s four breathtaking biomes and two re-imagined classics. Towering redwoods, mist-laden rainforests, golden prairies, and sun-parched veldts each overflow with bespoke blocks and fresh scenery.",
-        img: "assets/portfolio/post2.jpg",
+        img: "assets/portfolio/eternal_creations/post2.jpg",
         category: "commercial",
         role: "Implementation of blocks and basic biome optimization systems.",
         links: [
@@ -88,7 +111,7 @@ window.POSTS = [
     {
         title: "Better Structures",
         desc: "Exploration time!",
-        img: "assets/portfolio/post3.jpg",
+        img: "assets/portfolio/eternal_creations/post3.jpg",
         category: "commercial",
         role: "Implementation of mobs, generation logic, and implementation of blocks.",
         links: [
@@ -102,7 +125,7 @@ window.POSTS = [
     {
         title: "More Enchants",
         desc: "Channel raw power with 26+ brand-new enchantments. Forge them at the mysterious SCULK ALTAR and watch ordinary gear ascend to legendary status.",
-        img: "assets/portfolio/post5.png",
+        img: "assets/portfolio/eternal_creations/post5.png",
         category: "commercial",
         role: "Enchantment mechanics, item logic, Script API.",
         links: [
@@ -119,7 +142,7 @@ window.POSTS = [
     {
         title: "More Utilities",
         desc: "Upgrade your Survival Experience.",
-        img: "assets/portfolio/post6.png",
+        img: "assets/portfolio/eternal_creations/post6.png",
         category: "commercial",
         role: "Item mechanics, utility systems, gameplay logic and bug fixes.",
         links: [
@@ -133,7 +156,7 @@ window.POSTS = [
         {
         title: "Sheikah Legacy - Zelda Map",
         desc: "Welcome to Sheikah Legacy! Dive into an epic adventure set in the world of Hyrule",
-        img: "assets/portfolio/post1.jpg",
+        img: "assets/portfolio/spike_studios/post1.jpg",
         category: "personal",
         role: "Independent direction and development of the map, systems, level design and player experience.",
         links: [
@@ -146,7 +169,7 @@ window.POSTS = [
     {
         title: "Explorer Texture Pack V2",
         desc: "Everything you've ever dreamed of in a single resource package!",
-        img: "assets/portfolio/post7.png",
+        img: "assets/portfolio/spike_studios/post7.png",
         category: "personal",
         role: "Independent pack creation, visual direction, implementation and maintenance.",
         links: [
@@ -154,5 +177,5 @@ window.POSTS = [
 
         ],
         videos: []
-    },
+    }
 ];

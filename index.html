@@ -376,6 +376,37 @@
       gap: 22px;
     }
 
+    .company-list { display:grid; gap:16px; }
+    .company-panel { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,rgba(23,28,39,.9),rgba(16,20,29,.94)); box-shadow:0 16px 40px rgba(0,0,0,.14); }
+    .company-toggle { width:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:23px 26px; border:0; color:var(--text); text-align:left; background:transparent; cursor:pointer; transition:background .2s; }
+    .company-toggle:hover,.company-toggle:focus-visible { background:rgba(255,255,255,.035); }
+    .company-title { display:flex; align-items:center; gap:15px; min-width:0; }
+    .topic-icon { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border:1px solid rgba(255,182,72,.28); border-radius:12px; color:var(--accent); background:rgba(255,182,72,.08); }
+    .topic-icon svg,.topic-icon img,.nav-icon svg,.expertise-icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .topic-icon { position:relative; }
+    .topic-icon img { position:absolute; inset:0; width:100%; height:100%; padding:7px; object-fit:contain; }
+    .nav-links a { display:inline-flex; align-items:center; gap:8px; }
+    .nav-icon { display:inline-grid; place-items:center; color:var(--accent); }
+    .nav-icon svg { width:16px; height:16px; }
+    .expertise h3 { display:flex; align-items:center; gap:11px; }
+    .expertise-icon { display:inline-grid; place-items:center; width:35px; height:35px; border:1px solid var(--line); border-radius:10px; color:var(--accent); background:rgba(255,182,72,.06); }
+    .company-name { display:block; font-size:1.18rem; font-weight:800; letter-spacing:-.025em; }
+    .company-subtitle { display:block; margin-top:3px; color:var(--muted); font-size:.88rem; }
+    .company-meta { display:flex; align-items:center; gap:14px; flex:0 0 auto; color:var(--muted); font-size:.82rem; }
+    .company-count { padding:5px 9px; border:1px solid var(--line); border-radius:999px; }
+    .company-chevron { width:8px; height:8px; margin-right:4px; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg) translateY(-2px); transition:transform .25s; }
+    .company-panel[data-open="true"] .company-chevron { transform:rotate(225deg) translate(-2px,-2px); }
+    .company-content { padding:0 26px 26px; }
+    .company-content[hidden] { display:none; }
+    .company-content .project { transition:transform .25s,border-color .25s,box-shadow .25s; }
+    .company-content .project:hover { transform:translateY(-4px); border-color:rgba(255,182,72,.4); box-shadow:0 18px 45px rgba(0,0,0,.24); }
+    .project-media { position:relative; }
+    .project-status { position:absolute; top:14px; left:14px; z-index:1; padding:7px 11px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; background:rgba(9,11,16,.78); backdrop-filter:blur(10px); font-size:.72rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+    .project-status.upcoming { color:#ffe2ad; border-color:rgba(255,182,72,.35); background:rgba(58,37,13,.82); }
+    .project-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+    .project-tag { padding:5px 9px; border-radius:999px; color:#cbd2de; background:#202633; font-size:.72rem; }
+    .project-media.image-missing { background:radial-gradient(circle at 70% 25%,rgba(255,182,72,.2),transparent 45%),linear-gradient(135deg,#171c27,#090b10); }
+    .project-media.image-missing img { opacity:0; }
     .project {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -567,10 +598,10 @@
     <nav class="container" aria-label="Main navigation">
       <a class="brand" href="#main">Spike<span> .</span></a>
       <div class="nav-links">
-        <a href="#expertise">Expertise</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Work</a>
-        <a href="#contact">Contact</a>
+        <a href="#expertise"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.2L20 10l-4 3.9.9 5.7-4.9-2.7-4.9 2.7.9-5.7L4 10l5.6-1.8L12 3Z"/></svg></span>Expertise</a>
+        <a href="#experience"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg></span>Experience</a>
+        <a href="#projects"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg></span>Work</a>
+        <a href="#contact"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8m-8 4h5"/></svg></span>Contact</a>
       </div>
     </nav>
   </header>
@@ -602,25 +633,25 @@
       </div>
       <div class="expertise-grid">
         <article class="expertise"><span class="number">01</span>
-          <h3>Minecraft Bedrock</h3>
+          <h3><span class="expertise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9"/></svg></span>Minecraft Bedrock</h3>
           <p>Minecraft Marketplace systems using Script API, gameplay mechanics, items, entities and interactive content.</p>
           <div class="stack"><span class="tag">Bedrock</span><span class="tag">Script API</span><span class="tag">Game
               Design</span><span class="tag">Marketplace</span></div>
         </article>
         <article class="expertise"><span class="number">02</span>
-          <h3>Professional websites</h3>
+          <h3><span class="expertise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M8 22h8m-4-3v3M3 9h18"/></svg></span>Professional websites</h3>
           <p>Responsive, fast and accessible interfaces built with advanced HTML and close attention to every detail.</p>
           <div class="stack"><span class="tag">HTML5</span><span class="tag">CSS3</span><span
               class="tag">JavaScript</span><span class="tag">TypeScript</span></div>
         </article>
         <article class="expertise"><span class="number">03</span>
-          <h3>Discord bots</h3>
+          <h3><span class="expertise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7a13 13 0 0 1 10 0l2 11a15 15 0 0 1-4 2l-1-2H10l-1 2a15 15 0 0 1-4-2L7 7Z"/><path d="M9 13h.01M15 13h.01"/></svg></span>Discord bots</h3>
           <p>Custom bots for communities, automation, moderation and connections with external services.</p>
           <div class="stack"><span class="tag">Discord API</span><span class="tag">Node.js</span><span
               class="tag">Python</span><span class="tag">Automation</span></div>
         </article>
         <article class="expertise"><span class="number">04</span>
-          <h3>Artificial intelligence APIs</h3>
+          <h3><span class="expertise-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/><circle cx="12" cy="12" r="8"/></svg></span>Artificial intelligence APIs</h3>
           <p>AI model integrations for products and workflows that create intelligent, useful experiences.</p>
           <div class="stack"><span class="tag">AI APIs</span><span class="tag">REST</span><span
               class="tag">JSON</span><span class="tag">Integrations</span></div>
@@ -667,20 +698,7 @@
           </div>
           <p class="section-copy">Published products and experiences that showcase my development and interactive content work.</p>
         </div>
-        <div class="project-group">
-          <div class="group-head">
-            <h3>Commercial Work</h3>
-            <p>Projects developed as part of the Eternal Creations team for the Minecraft Marketplace.</p>
-          </div>
-          <div id="commercial-cards" class="cards"></div>
-        </div>
-        <div class="project-group">
-          <div class="group-head">
-            <h3>Personal Projects</h3>
-            <p>Independent projects, experiments and original work.</p>
-          </div>
-          <div id="personal-cards" class="cards"></div>
-        </div>
+        <div id="company-list" class="company-list" aria-label="Projects grouped by company"></div>
       </div>
     </section>
 
@@ -706,7 +724,36 @@
   </footer>
   <script src="posts.js"></script>
   <script>
-    const renderProjects = () => { const groups = { commercial: document.querySelector("#commercial-cards"), personal: document.querySelector("#personal-cards") }; Object.values(groups).forEach(group => group.innerHTML = ""); (window.POSTS || []).forEach(project => { const article = document.createElement("article"); article.className = "project"; const links = [...(project.links || []), ...(project.videos || [])]; article.innerHTML = `<div class="project-media"><img src="${project.img}" alt="${project.title}" loading="lazy"></div><div class="project-body"><h3>${project.title}</h3><p>${project.desc}</p><p class="project-role"><strong>My role:</strong> ${project.role || ""}</p><div class="project-links">${links.map(link => `<a href="${link.href}" target="_blank" rel="noopener noreferrer">${link.label} ↗</a>`).join("")}</div></div>`; (groups[project.category] || groups.personal).append(article); }); };
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+    const companyLogoAssets = { "Eternal Creations": "assets/portfolio/icons_empresas/eternal_creations.png", "Spike Studios": "assets/portfolio/icons_empresas/spike_studios.png", "Starfish Studios": "assets/portfolio/icons_empresas/starfish_studios.png", "Block Factory": "assets/portfolio/icons_empresas/block_factory_studios.png" };
+    const iconForCompany = company => company === "Eternal Creations" ? `<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/><path d="m12 11-2 4h3l-1 4 4-6h-3l1-2"/></svg>` : `<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9"/></svg>`;
+    const renderProjects = () => {
+      const list = document.querySelector("#company-list"), projects = window.POSTS || [], companies = new Map();
+      for (const project of projects) { const key = project.company || (project.category === "personal" ? "Spike Studios" : "Eternal Creations"); if (!companies.has(key)) companies.set(key, []); companies.get(key).push(project); }
+      list.replaceChildren();
+      for (const [company, items] of companies) {
+        const id = `company-${company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, panel = document.createElement("section"); panel.className = "company-panel";
+        const expanded = company === "Eternal Creations"; panel.dataset.open = String(expanded);
+        const button = document.createElement("button"); button.className = "company-toggle"; button.type = "button"; button.setAttribute("aria-expanded", String(expanded)); button.setAttribute("aria-controls", id);
+        const subtitle = company === "Spike Studios" ? "Independent work and original releases" : "Commercial projects and collaborations";
+        button.innerHTML = `<span class="company-title"><span class="topic-icon" aria-hidden="true">${iconForCompany(company)}<img class="company-logo" src="${escapeHTML(companyLogoAssets[company] || "assets/portfolio/icons_empresas/default.png")}" alt="" aria-hidden="true"></span><span><span class="company-name">${escapeHTML(company)}</span><span class="company-subtitle">${subtitle}</span></span></span><span class="company-meta"><span class="company-count">${items.length} ${items.length === 1 ? "project" : "projects"}</span><span class="company-chevron" aria-hidden="true">⌄</span></span>`;
+        const companyLogo = button.querySelector(".company-logo"), fallbackIcon = button.querySelector(".topic-icon svg");
+        companyLogo.addEventListener("load", () => { fallbackIcon.hidden = true; });
+        companyLogo.addEventListener("error", () => { companyLogo.hidden = true; });
+        const content = document.createElement("div"); content.className = "company-content"; content.id = id; content.hidden = !expanded;
+        const cards = document.createElement("div"); cards.className = "cards";
+        for (const project of items) {
+          const article = document.createElement("article"); article.className = "project"; const links = [...(project.links || []), ...(project.videos || [])];
+          const status = project.status ? `<span class="project-status ${project.status === "Coming soon" ? "upcoming" : ""}">${escapeHTML(project.status)}</span>` : "";
+          const tags = (project.tags || []).map(tag => `<span class="project-tag">${escapeHTML(tag)}</span>`).join("");
+          const linkMarkup = links.map(link => `<a href="${escapeHTML(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} ↗</a>`).join("");
+          article.innerHTML = `<div class="project-media">${status}<img src="${escapeHTML(project.img)}" alt="${escapeHTML(project.title)} key art" loading="lazy"></div><div class="project-body"><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.desc)}</p>${tags ? `<div class="project-tags">${tags}</div>` : ""}<p class="project-role"><strong>My role:</strong> ${escapeHTML(project.role || "Project contributor")}</p>${linkMarkup ? `<div class="project-links">${linkMarkup}</div>` : ""}</div>`;
+          const img = article.querySelector("img"); img.addEventListener("error", () => { img.closest(".project-media").classList.add("image-missing"); }, { once:true }); cards.append(article);
+        }
+        content.append(cards); button.addEventListener("click", () => { const open = button.getAttribute("aria-expanded") === "true"; button.setAttribute("aria-expanded", String(!open)); content.hidden = open; panel.dataset.open = String(!open); });
+        panel.append(button, content); list.append(panel);
+      }
+    };
     document.querySelector("#year").textContent = new Date().getFullYear();
     renderProjects();
   </script>
