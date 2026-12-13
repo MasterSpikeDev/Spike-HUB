@@ -589,7 +589,7 @@
         transition: none !important;
       }
     }
-  </style>
+  .metrics{display:flex;flex-wrap:wrap;gap:24px;margin-top:28px}.metrics div{display:grid;gap:3px}.metrics strong{font-size:1.65rem;color:var(--accent);line-height:1.15}.metrics span{font-size:.78rem;color:var(--muted)}.confidential-cover{height:100%;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at top,#34303a,transparent 70%),#10141d;padding:20px}.confidential-cover strong{font-size:clamp(1.4rem,4vw,2.4rem);letter-spacing:-.04em}.confidential-cover small{color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.project-media .confidential-cover{position:absolute;inset:0}.project-media .project-status{z-index:2}.company-toggle{flex-wrap:wrap}.neon-link{color:#90ef94}</style>
 </head>
 
 <body>
@@ -609,10 +609,10 @@
   <main id="main">
     <div class="container hero">
       <div>
-        <p class="eyebrow">Digital experience developer</p>
+        <p class="eyebrow">Minecraft Bedrock & Marketplace Developer</p>
         <h1>Master Spike<span>Minecraft Bedrock, Gameplay Systems & Interactive Experiences.</span></h1>
-        <p class="lead">Developer focused on Minecraft Marketplace products, Script API and gameplay mechanics, with additional experience in web, Discord bots and AI integrations.</p>
-        <div class="actions">
+        <p class="lead">Professional gameplay developer working with Starfish Studios and Block Factory, previously at Eternal Creations. Founder of Neon Sprout Studios, with over 100,000 downloads across independent releases. Specialized in Script API, JavaScript and complex gameplay systems.</p>
+        <div class="metrics"><div><strong>100K+</strong><span>Independent downloads</span></div><div><strong>7K+</strong><span>Mystical Ocarina downloads</span></div><div><strong>3</strong><span>Commercial studios</span></div></div><div class="actions">
           <a class="button primary" href="#projects">See my work →</a>
           <a class="button" href="https://discord.com/users/597912419796516873">Let's talk</a>
         </div>
@@ -668,7 +668,7 @@
           </div>
           <p class="section-copy">Hands-on experience delivering commercial content and independent projects for Minecraft Bedrock.</p>
         </div>
-        <div class="timeline">
+        <div class="timeline"><article class="experience-row"><div class="experience-period">2026 — Present</div><div><h3>Starfish Studios</h3><p class="experience-role">Minecraft Bedrock Developer · Contract</p><p class="experience-description">Developing commercial Minecraft Marketplace content, implementing gameplay systems, Script API features, custom mechanics, testing and debugging. Project details remain confidential until cleared for publication.</p></div></article><article class="experience-row"><div class="experience-period">2026 — Present</div><div><h3>Block Factory</h3><p class="experience-role">Minecraft Bedrock Developer · Contract</p><p class="experience-description">Developing commercial Bedrock content with a focus on gameplay programming, systems implementation, testing and technical problem-solving. Project details remain confidential until cleared for publication.</p></div></article>
           <article class="experience-row">
             <div class="experience-period">2024 — 2026</div>
             <div>
@@ -680,9 +680,9 @@
           <article class="experience-row">
             <div class="experience-period">Independent projects</div>
             <div>
-              <h3>Spike Studios</h3>
-              <p class="experience-role">Independent Developer</p>
-              <p class="experience-description">Created and published original maps, resource packs and experiments, handling concept, development, visual direction, testing and release.</p>
+              <h3>Neon Sprout Studios</h3>
+              <p class="experience-role">Founder & Independent Bedrock Developer</p>
+              <p class="experience-description">Developing and publishing original add-ons, maps and resource packs, from concept and programming to testing, release and community support. Formerly Spike Studios.</p>
             </div>
           </article>
         </div>
@@ -696,7 +696,7 @@
             <p class="eyebrow">Selected work</p>
             <h2>Projects</h2>
           </div>
-          <p class="section-copy">Published products and experiences that showcase my development and interactive content work.</p>
+          <p class="section-copy">Commercial Marketplace contributions and original independent releases. Confidential projects are represented by placeholders until publication is authorized.</p>
         </div>
         <div id="company-list" class="company-list" aria-label="Projects grouped by company"></div>
       </div>
@@ -706,7 +706,7 @@
       <div class="contact-panel">
         <p class="eyebrow">Contact</p>
         <h2>Have an idea? Let's build something great.</h2>
-        <p>I'm open to web development, Discord bot, automation and artificial intelligence integration projects.</p>
+        <p>I'm open to paid remote contracts and freelance collaborations for Minecraft Bedrock and Marketplace development, as well as selected web and automation projects.</p>
         <div class="actions"><a class="button primary" href="https://discord.com/users/597912419796516873"
             target="_blank" rel="noopener noreferrer">Talk to me on Discord</a><a
             class="button" href="mailto:spikestudios8@gmail.com">spikestudios8@gmail.com</a><a class="button"
@@ -725,17 +725,17 @@
   <script src="posts.js"></script>
   <script>
     const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
-    const companyLogoAssets = { "Eternal Creations": "assets/portfolio/icons_empresas/eternal_creations.png", "Spike Studios": "assets/portfolio/icons_empresas/spike_studios.png", "Starfish Studios": "assets/portfolio/icons_empresas/starfish_studios.png", "Block Factory": "assets/portfolio/icons_empresas/block_factory_studios.png" };
+    const companyLogoAssets = { "Eternal Creations": "assets/portfolio/icons_empresas/eternal_creations.png", "Starfish Studios": "assets/portfolio/icons_empresas/starfish_studios.png", "Block Factory": "assets/portfolio/icons_empresas/block_factory_studios.png" };
     const iconForCompany = company => company === "Eternal Creations" ? `<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/><path d="m12 11-2 4h3l-1 4 4-6h-3l1-2"/></svg>` : `<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9"/></svg>`;
     const renderProjects = () => {
       const list = document.querySelector("#company-list"), projects = window.POSTS || [], companies = new Map();
-      for (const project of projects) { const key = project.company || (project.category === "personal" ? "Spike Studios" : "Eternal Creations"); if (!companies.has(key)) companies.set(key, []); companies.get(key).push(project); }
+      for (const project of projects) { const key = project.company || (project.category === "personal" ? "Neon Sprout Studios" : "Eternal Creations"); if (!companies.has(key)) companies.set(key, []); companies.get(key).push(project); }
       list.replaceChildren();
       for (const [company, items] of companies) {
         const id = `company-${company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, panel = document.createElement("section"); panel.className = "company-panel";
-        const expanded = company === "Eternal Creations"; panel.dataset.open = String(expanded);
+        const expanded = company === "Neon Sprout Studios"; panel.dataset.open = String(expanded);
         const button = document.createElement("button"); button.className = "company-toggle"; button.type = "button"; button.setAttribute("aria-expanded", String(expanded)); button.setAttribute("aria-controls", id);
-        const subtitle = company === "Spike Studios" ? "Independent work and original releases" : "Commercial projects and collaborations";
+        const subtitle = company === "Neon Sprout Studios" ? "Independent work · 100K+ downloads" : "Commercial projects and collaborations";
         button.innerHTML = `<span class="company-title"><span class="topic-icon" aria-hidden="true">${iconForCompany(company)}<img class="company-logo" src="${escapeHTML(companyLogoAssets[company] || "assets/portfolio/icons_empresas/default.png")}" alt="" aria-hidden="true"></span><span><span class="company-name">${escapeHTML(company)}</span><span class="company-subtitle">${subtitle}</span></span></span><span class="company-meta"><span class="company-count">${items.length} ${items.length === 1 ? "project" : "projects"}</span><span class="company-chevron" aria-hidden="true">⌄</span></span>`;
         const companyLogo = button.querySelector(".company-logo"), fallbackIcon = button.querySelector(".topic-icon svg");
         companyLogo.addEventListener("load", () => { fallbackIcon.hidden = true; });
@@ -747,8 +747,8 @@
           const status = project.status ? `<span class="project-status ${project.status === "Coming soon" ? "upcoming" : ""}">${escapeHTML(project.status)}</span>` : "";
           const tags = (project.tags || []).map(tag => `<span class="project-tag">${escapeHTML(tag)}</span>`).join("");
           const linkMarkup = links.map(link => `<a href="${escapeHTML(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} ↗</a>`).join("");
-          article.innerHTML = `<div class="project-media">${status}<img src="${escapeHTML(project.img)}" alt="${escapeHTML(project.title)} key art" loading="lazy"></div><div class="project-body"><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.desc)}</p>${tags ? `<div class="project-tags">${tags}</div>` : ""}<p class="project-role"><strong>My role:</strong> ${escapeHTML(project.role || "Project contributor")}</p>${linkMarkup ? `<div class="project-links">${linkMarkup}</div>` : ""}</div>`;
-          const img = article.querySelector("img"); img.addEventListener("error", () => { img.closest(".project-media").classList.add("image-missing"); }, { once:true }); cards.append(article);
+          article.innerHTML = `<div class="project-media">${status}${project.img ? `<img src="${escapeHTML(project.img)}" alt="${escapeHTML(project.title)} key art" loading="lazy">` : `<div class="confidential-cover"><small>${project.status === "Coming soon" ? "Confidential project" : "Neon Sprout Studios"}</small><strong>${project.status === "Coming soon" ? "Coming soon" : escapeHTML(project.title)}</strong></div>`}</div><div class="project-body"><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.desc)}</p>${tags ? `<div class="project-tags">${tags}</div>` : ""}<p class="project-role"><strong>My role:</strong> ${escapeHTML(project.role || "Project contributor")}</p>${linkMarkup ? `<div class="project-links">${linkMarkup}</div>` : ""}</div>`;
+          const img = article.querySelector("img"); if (img) img.addEventListener("error", () => { img.closest(".project-media").classList.add("image-missing"); }, { once:true }); cards.append(article);
         }
         content.append(cards); button.addEventListener("click", () => { const open = button.getAttribute("aria-expanded") === "true"; button.setAttribute("aria-expanded", String(!open)); content.hidden = open; panel.dataset.open = String(!open); });
         panel.append(button, content); list.append(panel);
