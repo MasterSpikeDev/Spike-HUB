@@ -1,6 +1,42 @@
 // posts.js
 // Exposed globally without ES modules
-window.POSTS = [    {
+window.POSTS = [
+{
+    "title": "Mystical Ocarina",
+    "desc": "An original Zelda-inspired Minecraft Bedrock add-on centered on magical ocarina gameplay. Over 7,000 downloads as of December 2026.",
+    "category": "personal",
+    "company": "Neon Sprout Studios",
+    "status": "Published",
+    "tags": [
+        "Add-on",
+        "Script API",
+        "Gameplay"
+    ],
+    "role": "Independent creator and developer",
+    "links": [],
+    "videos": []
+},
+{
+    "title": "Undisclosed Marketplace work",
+    "desc": "Commercial development work. Details and artwork will be shared only when authorized.",
+    "company": "Starfish Studios",
+    "category": "commercial",
+    "status": "Coming soon",
+    "role": "Minecraft Bedrock Developer",
+    "links": [],
+    "videos": []
+},
+{
+    "title": "Undisclosed Marketplace work",
+    "desc": "Commercial development work. Details and artwork will be shared only when authorized.",
+    "company": "Block Factory",
+    "category": "commercial",
+    "status": "Coming soon",
+    "role": "Minecraft Bedrock Developer",
+    "links": [],
+    "videos": []
+},
+    {
         title: "Ecko's Hub",
         desc: "A new experience being created by Eternal Creations in collaboration with Eckosoldier.",
         img: "assets/portfolio/eternal_creations/eckos-hub.png",
