@@ -2,13 +2,13 @@ window.POSTS = [
   {
     "title": "Mystical Ocarina",
     "desc": "A musical gameplay add-on with playable melodies and magical abilities.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2184/69/256/256/639296803305746808.png",
+    "img": "https://media.forgecdn.net/attachments/2163/397/capa_mystical_ocarina_1280x720-png.png",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
     "tags": [
       "Add-on",
-      "6.9K downloads"
+      "7.2K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -17,7 +17,12 @@ window.POSTS = [
         "href": "https://www.curseforge.com/minecraft-bedrock/addons/mystical-ocarina"
       }
     ],
-    "videos": []
+    "videos": [
+      {
+        "label": "Official trailer",
+        "href": "https://www.youtube.com/watch?v=eF2UV_LLASk"
+      }
+    ]
   },
   {
     "title": "Explorer Texture Pack",
