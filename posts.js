@@ -27,7 +27,7 @@ window.POSTS = [
   {
     "title": "Explorer Texture Pack",
     "desc": "A visual overhaul preserving Minecraft's familiar style.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2026/772/256/256/639241287097641643.png",
+    "img": "assets/portfolio/spike_studios/post7.png",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -51,7 +51,7 @@ window.POSTS = [
   {
     "title": "Beautiful Beds Texture Pack",
     "desc": "Custom bed designs inspired by mobs and biomes.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/1215/716/256/256/638794587131871919.png",
+    "img": "https://media.forgecdn.net/attachments/1920/865/texto-do-seu-paragrafo-1-png.png",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -71,7 +71,7 @@ window.POSTS = [
   {
     "title": "Super Sky Block",
     "desc": "SkyBlock adventure with island challenges and shop progression.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2027/726/256/256/639241667387928818.png",
+    "img": "https://media.forgecdn.net/attachments/description/null/description_3c20cfee-4f37-4e14-a827-fdda2ec1b133.png",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -91,7 +91,7 @@ window.POSTS = [
   {
     "title": "Sheikah Legacy",
     "desc": "Fantasy adventure map with exploration, puzzles and combat.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2027/791/256/256/639241703032777466.png",
+    "img": "assets/portfolio/spike_studios/post1.jpg",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -120,7 +120,7 @@ window.POSTS = [
   {
     "title": "Breath of the Nature",
     "desc": "Environmental visuals and animated vegetation.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2027/469/256/256/639241553162162835.png",
+    "img": "https://media.forgecdn.net/attachments/1922/270/texto-do-seu-pargrafo202503120808200000_1-520x245.png",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -180,7 +180,7 @@ window.POSTS = [
   {
     "title": "Prision Portable: Magic Prison for Mobs",
     "desc": "Portable entity capture and transportation.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2032/233/256/256/639243500497018612.png",
+    "img": "https://img.youtube.com/vi/wWhyzRg5tTo/hqdefault.jpg",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -200,7 +200,7 @@ window.POSTS = [
   {
     "title": "Crazy Chest",
     "desc": "Animated chest companion with portable storage.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2027/604/256/256/639241608511658658.png",
+    "img": "https://media.forgecdn.net/attachments/1922/494/6202503120631380005_1-520x245-png.png",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
@@ -220,7 +220,7 @@ window.POSTS = [
   {
     "title": "Better Fireflys",
     "desc": "Colorful firefly particle effects.",
-    "img": "https://media.forgecdn.net/avatars/thumbnails/2032/304/256/256/639243543523576968.png",
+    "img": "https://img.youtube.com/vi/F3LYacsxnK0/maxresdefault.jpg",
     "category": "personal",
     "company": "Neon Sprout Studios",
     "status": "Published",
