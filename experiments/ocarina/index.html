@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b19">
+<meta name="description" content="An interactive 3D showcase of Mystical Ocarina by Neon Sprout Studios.">
+<title>Mystical Ocarina — Master Spike | 3D Showcase</title>
+<link rel="icon" href="../../assets/icons/spike-hub-tab-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to project information</a>
+<div class="world" aria-hidden="true"><div class="fallback-art"></div><canvas id="scene"></canvas><div class="scene-shade"></div></div>
+<header class="topbar">
+ <a class="brand" href="../../portfolio.html">MASTER SPIKE<span></span></a>
+ <nav aria-label="Showcase navigation"><a href="../../portfolio.html">Portfolio ↗</a><a class="top-cta" href="#release">View project</a></nav>
+</header>
+<div class="chapter-nav" aria-label="Showcase chapters">
+ <button type="button" data-stage="0" aria-current="step"><span></span><b>Discovery</b></button>
+ <button type="button" data-stage="1"><span></span><b>Creation</b></button>
+ <button type="button" data-stage="2"><span></span><b>Project</b></button>
+</div>
+<main id="main">
+  <section class="chapter hero" id="discovery" data-index="0" aria-labelledby="title">
+    <div class="chapter-content">
+      <p class="eyebrow"><span class="studio-mark"></span> Neon Sprout Studios · Independent project</p>
+      <h1 id="title">Mystical<br>Ocarina<span>.</span></h1>
+      <p class="lead">A world where music has power.</p>
+      <p class="description">An original Minecraft Bedrock add-on built around a playable instrument, magical abilities and immersive gameplay.</p>
+      <a class="scroll-link" href="#creation"><span class="scroll-icon">↓</span> Scroll to explore</a>
+    </div>
+    <div class="artifact-caption"><span class="live-dot"></span><span>Original in-game 3D model</span></div>
+  </section>
+  <section class="chapter creation" id="creation" data-index="1" aria-labelledby="creation-title">
+    <div class="chapter-content">
+      <p class="eyebrow"><span class="studio-mark"></span> Behind the experience</p>
+      <h2 id="creation-title">More than<br>an instrument.</h2>
+      <p class="description">Mystical Ocarina turns a single item into an interactive gameplay system. The experience combines custom content, player interaction and magical effects.</p>
+      <dl class="tech-list"><div><dt>Platform</dt><dd>Minecraft Bedrock</dd></div><div><dt>Development</dt><dd>Script API &amp; custom gameplay</dd></div><div><dt>Role</dt><dd>Independent creator &amp; developer</dd></div></dl>
+      <a class="scroll-link" href="#release"><span class="scroll-icon">↓</span> Explore the project</a>
+    </div>
+  </section>
+  <section class="chapter release" id="release" data-index="2" aria-labelledby="release-title">
+    <div class="chapter-content">
+      <p class="eyebrow"><span class="studio-mark"></span> Project case study</p>
+      <h2 id="release-title">A musical<br>adventure.</h2>
+      <div class="case-panel" aria-label="Project details">
+        <div class="case-tabs" aria-label="Project detail sections">
+          <button type="button" class="case-tab selected" data-slide="0" aria-pressed="true">Overview</button>
+          <button type="button" class="case-tab" data-slide="1" aria-pressed="false">Development</button>
+          <button type="button" class="case-tab" data-slide="2" aria-pressed="false">Release</button>
+        </div>
+        <div class="case-body" aria-live="polite">
+          <p class="case-kicker" id="case-kicker">The project</p>
+          <h3 id="case-title">A playable magical instrument</h3>
+          <p id="case-copy">An add-on that gives players a playable ocarina and ties musical interaction to magical gameplay abilities.</p>
+        </div>
+        <div class="case-controls"><span id="case-count">01 / 03</span><div><button id="prev" type="button" aria-label="Previous project detail">←</button><button id="next" type="button" aria-label="Next project detail">→</button></div></div>
+      </div>
+      <div class="actions"><a class="button primary" href="https://www.curseforge.com/minecraft-bedrock/addons/mystical-ocarina" target="_blank" rel="noopener noreferrer">View on CurseForge ↗</a><a class="button secondary" href="https://www.youtube.com/watch?v=eF2UV_LLASk" target="_blank" rel="noopener noreferrer">Watch trailer ↗</a></div>
+    </div>
+    <div class="bottom-note"><a href="#discovery">Back to top ↑</a><span>Master Spike · Neon Sprout Studios</span></div>
+  </section>
+</main>
+<div class="stage-progress" aria-hidden="true"><i id="progress-bar"></i></div>
+<div class="loading" id="loading"><span class="spinner"></span><span>Loading the 3D world</span></div>
+<div class="webgl-note" id="webgl-note" hidden>3D unavailable on this device. Project details remain accessible.</div>
+<script src="model-data.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
