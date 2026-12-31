@@ -14,6 +14,9 @@ const GLYPH = {
 const HOSTS = [['curseforge','curseforge'],['youtu','youtube'],['minecraft.net','marketplace'],['mcpedl','mcpedl'],['chunk.gg','chunk']];
 const glyph = n => { const m = GLYPH[n], t = document.createElement('span'); t.innerHTML = `<svg class="ic" viewBox="0 0 11 ${m.length}" width="22" height="${m.length * 2}" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${m.map((r, y) => [...r].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}"/></svg>`; return t.firstChild; };
 const iconOf = href => { const h = href.toLowerCase(); if (h.includes('eternalcreations')) { const i = pic('assets/icons/studio-eternal-creations.webp', 'ic'); i.width = i.height = 24; return i; } return glyph((HOSTS.find(x => h.includes(x[0])) || [0, 'web'])[1]); };
+// Java editions: each one is its own published project, so it has its own row and counts in the total.
+const JAVA = {'Mystical Ocarina':'mc-mods/mystical-ocarina-java-the-legend-of-zelda','Explorer Texture Pack':'texture-packs/explorer-texture-pack-java-edition','Super Sky Block':'worlds/super-sky-block-java-edition','Beautiful Beds Texture Pack':'texture-packs/beautiful-beds-java-edition','Breath of the Nature':'texture-packs/breath-of-the-nature-java-edition','Crazy Chest':'mc-mods/crazy-chest-java-edition','Rainbow Wool Harvest':'mc-mods/rainbow-wool-harvest-java-edition','Prision Portable: Magic Prison for Mobs':'mc-mods/prision-portable-java-edition','Triforce Texture Pack':'texture-packs/triforce-texture-pack-java-edition','Better Fireflys':'mc-mods/better-fireflys-java-edition'};
+const javaOf = t => JAVA[t] && {label:'Java edition', href:'https://www.curseforge.com/minecraft/' + JAVA[t]};
 const link = l => { const a = el('a', '', l.label.replace('Youtube', 'YouTube')); a.href = l.href; a.target = '_blank'; a.rel = 'noopener'; a.prepend(iconOf(l.href)); return a; };
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rng = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -448,7 +451,7 @@ studios.forEach(s => {
     if (i === s.at) return; const first = s.at === undefined, it = s.items[i], h = el('h2', '', it.logo ? '' : it.h || it.t), did = el('ul', 'did'), links = el('div', 'links'), my = ++ticket; s.at = i;
     if (!first) feel.fire('scene', it.scene);
     if (it.logo) h.append(pic(it.logo, '', it.t));
-    it.did.forEach(d => did.append(el('li', '', d))); [...(it.p.links || []), ...(it.p.videos || [])].slice(0, 3).forEach((l, k) => { const a = link(l); a.className = k ? 'btn' : 'btn main'; links.append(a); });
+    it.did.forEach(d => did.append(el('li', '', d))); [...(it.p.links || []).slice(0, 1), javaOf(it.t), ...(it.p.links || []).slice(1), ...(it.p.videos || [])].filter(Boolean).slice(0, 3).forEach((l, k) => { const a = link(l); a.className = k ? 'btn' : 'btn main'; links.append(a); });
     const from = el('p', 'from', s.name); from.prepend(pic('assets/icons/' + logo)); s.acc = ACCENT[it.scene] || GRASS; tint();
     panel.replaceChildren(from, h, el('p', 'what', it.what), did, links); count.textContent = `${i + 1}/${s.items.length}`;
     [...thumbs.children].forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
@@ -629,6 +632,7 @@ document.addEventListener('visibilitychange', () => { feel.scape(openingDone && 
   li.append(img, name, el('p', '', (p.role || '').replace('Bug Fixes – Post-production', 'Post-production bug fixes.')));
   const l = (p.links || [])[0]; if (l) { const a = link({label:'See project', href:l.href}); a.setAttribute('aria-label', 'See ' + t); a.className = 'btn'; li.append(a); }
   $('rows').append(li);
+  const j = javaOf(t); if (j) { const r = el('li'), n = el('div'), i = pic(`assets/thumbs/${slug(t)}.webp`), a = link({label:'See project', href:j.href}), jt = t.replace(/ Texture Pack$|: Magic.*/, '') + ': Java Edition'; i.loading = 'lazy'; n.append(el('h3', '', jt), el('small', '', p.company)); a.className = 'btn'; a.setAttribute('aria-label', 'See ' + jt); r.append(i, n, el('p', '', 'The same project, made for Minecraft Java.'), a); $('rows').append(r); }
 });
 $('total').textContent = $('total').dataset.n = $('rows').children.length;
 if (!still.matches) document.querySelectorAll('[data-n]').forEach(n => { let t0 = 0; n.textContent = 0; const up = t => { if ($('top').classList.contains('opening')) return setTimeout(() => requestAnimationFrame(up), 90); t0 ||= t + 350; const q = Math.max(0, Math.min(1, (t - t0) / 1100)); n.textContent = Math.round(+n.dataset.n * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(up); }; requestAnimationFrame(up); });
