@@ -1,7 +1,7 @@
-/* Sounds, pixel cursor and accent color, shared by all pages.
+/* Pixel cursor and accent color for all pages. Sounds only in the Minecraft portfolio (<html data-sounds>): the other pages load none.
    The sounds are original Minecraft sounds (Mojang). If a file cannot load, a generated one plays. The visitor can turn them off with the button. */
 (() => {
-  const root = document.documentElement, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement, SOUNDS = 'sounds' in root.dataset, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let on = true, ctx, out, noise, last = 0, moved = 0, y0 = scrollY;
   try { on = localStorage.getItem('spike-sound') !== 'off'; } catch {}
 
@@ -37,12 +37,13 @@
   const FILES = {click:'assets/sounds/click.ogg', pop:'assets/sounds/pop.ogg', harp:'assets/sounds/harp.ogg', grass1:'assets/sounds/grass1.ogg', grass2:'assets/sounds/grass2.ogg', grass3:'assets/sounds/grass3.ogg', stone1:'assets/sounds/stone1.ogg', stone2:'assets/sounds/stone2.ogg', stone3:'assets/sounds/stone3.ogg', wood1:'assets/sounds/wood1.ogg', cloth1:'assets/sounds/cloth1.ogg', cloth2:'assets/sounds/cloth2.ogg', sheep:'assets/sounds/sheep.ogg', chest:'assets/sounds/chest.ogg', enchant:'assets/sounds/enchant.ogg', fire:'assets/sounds/fire.ogg', thunder2:'assets/sounds/thunder2.ogg', thunder3:'assets/sounds/thunder3.ogg', lavapop:'assets/sounds/lavapop.ogg', bat1:'assets/sounds/bat1.ogg', bat2:'assets/sounds/bat2.ogg', bat3:'assets/sounds/bat3.ogg', takeoff:'assets/sounds/takeoff.ogg', drip1:'assets/sounds/drip1.ogg', drip2:'assets/sounds/drip4.ogg', drip3:'assets/sounds/drip7.ogg'};
   const raw = {}, buf = {}; let decoded;
   const fetchAll = () => Object.entries(FILES).forEach(([n, u]) => raw[n] ||= fetch(u).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null));
-  addEventListener('load', () => setTimeout(fetchAll, 300));
+  if (SOUNDS) addEventListener('load', () => setTimeout(fetchAll, 300));
   // Plays one original sound. Answers false when it is not there, and then the generated one is used.
   function sample(n, vol, rate = 1, at = 0, max = 0) { const b = buf[n]; if (!b) return false; const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime + at; s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol; if (max) { g.gain.setValueAtTime(vol, t + max * .5); g.gain.linearRampToValueAtTime(0, t + max); } s.connect(g); g.connect(out); s.start(t); if (max) s.stop(t + max); return true; }
   const any = (n, k) => n + (1 + Math.floor(Math.random() * k)), vary = (a = .9, b = .2) => a + Math.random() * b;
   const STONE = ['intro','castle','prison','mu','bs','cv','bf','tri'], SCENE = {sheep:'sheep', chest:'chest', me:'enchant', mu:'enchant', bs:'fire', bed:'cloth1'};
   function start() {
+    if (!SOUNDS) return;
     if (ctx) { if (ctx.state === 'suspended') ctx.resume().then(() => scape(wantCave)); return; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
     ctx = new A(); ctx.onstatechange = () => { if (ready()) scape(wantCave); }; out = ctx.createGain(); out.gain.value = .32; out.connect(ctx.destination);
@@ -91,6 +92,6 @@
   b.innerHTML = '<svg viewBox="0 0 11 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v3H0zM2 3h1v5H2zM3 2h1v7H3zM4 1h1v9H4z"/><path class="w" d="M6 4h1v3H6zM8 2h1v1H8zM9 3h1v5H9zM8 8h1v1H8z"/><path class="x" d="M6 3h1v1H6zM7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 3h1v1h-1zM9 4h1v1H9zM7 6h1v1H7zM6 7h1v1H6z"/></svg>';
   const show = () => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'Sound'); b.title = on ? 'Sound on' : 'Sound off'; };
   b.onclick = () => { on = !on; try { localStorage.setItem('spike-sound', on ? 'on' : 'off'); } catch {} show(); if (on) { fire('click'); scape(wantCave); } else { score(-1); const w = wantCave; scape(false); wantCave = w; } };
-  show(); const slot = document.querySelector('[data-sound]'); slot ? slot.replaceWith(b) : document.body.append(b);
+  show(); const slot = document.querySelector('[data-sound]'); if (!SOUNDS) slot?.remove(); else slot ? slot.replaceWith(b) : document.body.append(b);
   window.feel = {accent, fire, buf, start, score, scape, ready, loaded:() => Promise.race([Promise.all([ctx?.resume(), ctx && long('opening')]), new Promise(r => setTimeout(r, 1500))]), get ctx() { return ctx; }}; accent(getComputedStyle(root).getPropertyValue('--grass').trim() || '#5fe14b');
 })();

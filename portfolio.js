@@ -431,7 +431,7 @@ const ICON = {
   stick:['......##','.....###','....###.','...###..','..###...','.###....','###.....','##......'],
   sword:['....#....','...###...','....#....','....#....','....#....','.#######.','#########','...###...','...###...','...###...','...###...','...###...','...###...','...###...','...###...'],
   helm:['##...........##','##...........##','###.........###','.####.....####.','..###########..','...#########...','...#########...','...#..###..#...','...#..###..#...','...#########...','....##.#.##....','....##.#.##....','..###########..','.#############.','###############'],
-  mNeon:['...........#.#','.........#.#.#','........#.#...#','........##.....#......#','........#.####.......###','............#.##....#####','.........########...#####','........#########...#####','..#.....##########..#####','####...#########.#..#####','####...####..##...######','#####..####...#...######','#####..####..##########','#####..###############','.#####.##############','.###################','..##################','...#################','.....###############','.........###########','.........###########','.........###########','..........##########','.......#..#########...#','.......#....####......##','.......#####....#######','.......################','.......################','.........###########','....................##','........##############','.........#############','.........#############','.........#############','.........#############','.........#############','..........###########','...........########'],
+  mNeon:['........##..##......*...','........##oo##...*..*...','......##oo**oo##..*.....','......##oo**oo##........','........##oo##.....###..','........##oo##....#####.','.......oooooooo...#####.','.......#########..#####.','..##..###########.#####.','.####.###########.#####.','.####.##oo###oo##.#####.','.####.##oo###oo########.','.####.################..','.####.###o##o#########..','.#########oo#########...','.################.......','..###############.......','...##############.......','......##########........','.......#########........','....##oo#######oo##.....','....##ooo#####ooo##.....','....####ooooooo####.....','....###############.....','....###############.....','....###############.....','.....ooooooooooooo......','.....#############......','.....#############......','......###########.......','......###########.......','......###########.......','.......#########........'],
   mEternal:['................#########','............################','..........####################','.........######################','.......##########################','......############################','.....##############################','....##############.....#############','....############........############','...###########............###########','..#############.............##########','..########..#####.............########','.########.....#####............########','.#######........#####...........#######','.#######.........######.........#######','.#######.......##########.......########','########.....##############.....########','########.....##############.....########','########.....##############...##########','########.....#############..############','########.....##################.########','########.....################...########','########.....###############....########','########......#############.....########','.#######......###########.......#######','.#######......#########.........#######','.#######......##..####..........#######','.########.....##...............########','..########....##..............########','..##########..##............##########','...#############..........###########','....############.........###########','....#############......#############','.....##############################','......############################','.......##########################','.........######################','..........####################','............################','................########'],
   mFactory:['...........###','.........#######','........#########','......######.######','....######.....######','..######.........######','.#####.............#####','######.............######','########.........########','##########.....##########','############.############','#########################','#########################','#########################','#########################','#########################','#########################','####...##################','####....#################','####....#################','####....#################','.###....################','..##....###############','........#############','........###########','........#########','.........#######','...........###'],
   tnt:['.........##','........#','.......##','################','################','################','################','','################','##...#.##.#...##','###.##..#.##.###','###.##.#..##.###','###.##.##.##.###','################','','################','################','################','################'],
@@ -450,7 +450,7 @@ const ICON = {
 };
 // front: [shape, position across the screen, size of each cell in blocks, height above the ground]. The studio emblem comes from its official logo.
 const THEMES = {
-  neon:{rim:['#8fdc28'], ink:'#070c03', haze:'#2f4a14', back:['tree','cactus','tree'], hang:'vine', front:[['mNeon',.5,.42],['bigcactus',.1,.5],['ocarina',.265,.85],['sprout',.74,.5],['bigcactus',.93,.5]], small:[['mNeon',.5,.45],['sprout',.06,.5],['bigcactus',.93,.45]]},
+  neon:{rim:['#a8ff2a'], paint:{'#':'#f5f7f2', '*':'#a8ff2a'}, ink:'#070c03', haze:'#2f4a14', back:['tree','cactus','tree'], hang:'vine', front:[['mNeon',.5,.42],['bigcactus',.1,.5],['ocarina',.265,.85],['sprout',.74,.5],['bigcactus',.93,.5]], small:[['mNeon',.5,.45],['sprout',.06,.5],['bigcactus',.93,.45]]},
   eternal:{rim:['#a45cff','#efe3ff'], ink:'#0d0f17', haze:'#33205f', back:['tower','tree','gate'], hang:'chain', front:[['mEternal',.5,.38,1],['planted',.085,.42,-1.5],['dragon',.25,.4,1.6],['tnt',.735,.6],['planted',.905,.42,-1.5]], small:[['mEternal',.5,.38,1],['planted',.09,.4,-1.5],['tnt',.93,.42]]},
   factory:{rim:['#ff9db8'], ink:'#12080c', haze:'#58293b', back:['tower','gate','tower'], hang:'chain', front:[['mFactory',.5,.52,1],['factory',.17,.5],['crane',.77,.4],['crate',.93,.45]], small:[['mFactory',.5,.52,1],['crate',.09,.4],['crate',.92,.4]]},
   starfish:{rim:['#fe4f00','#ffffff','#ffffff'], ink:'#120803', haze:'#4e2410', back:['tree','gate','tree'], hang:'vine', front:[['mStar',.5,.46,1],['coral',.12,.55],['kelp',.25,.5],['coral',.77,.6],['kelp',.91,.55]], small:[['mStar',.5,.46,1],['coral',.08,.42],['kelp',.93,.4]]},
@@ -463,7 +463,7 @@ function skyline(c, seed, color, lift, list, set) {
   const R = (i, j, w, k) => x.fillRect(Math.round(i * b), H - Math.round((j + k) * b), Math.ceil(w * b), Math.ceil(k * b)), hole = (i, j, w, k) => x.clearRect(Math.round(i * b), H - Math.round((j + k) * b), w * b, k * b);
   let g = 3 + lift; for (let i = 0; i < cols; i++) { if (r() < .34) g = Math.max(2 + lift, Math.min(5 + lift, g + (r() < .5 ? -1 : 1))); h.push(g); }
   const flat = (a, w) => { const y = h[Math.min(cols - 1, Math.max(0, a + (w >> 1)))]; for (let i = a; i < a + w && i < cols; i++) h[i] = y; return y; }, jobs = [];
-  if (set) set.forEach(([k, u, z, up = 0]) => { const m = ICON[k]; if (/^m[A-Z]/.test(k)) z = Math.min(z, (H / b - 6.2 - up) / m.length); const q = Math.max(1, Math.floor(b * z + .01)) / b, w = m.reduce((a, l) => Math.max(a, l.length), 0) * q, a = Math.max(0, Math.min(W / b - w, u * W / b - w / 2)); const y = flat(Math.floor(a), Math.ceil(w) + 1) + up, mark = /^m[A-Z]/.test(k); jobs.push([m, a, y, z, mark && set.rim]); });
+  if (set) set.forEach(([k, u, z, up = 0]) => { const m = ICON[k]; if (/^m[A-Z]/.test(k)) z = Math.min(z, (H / b - 6.2 - up) / m.length); const q = Math.max(1, Math.floor(b * z + .01)) / b, w = m.reduce((a, l) => Math.max(a, l.length), 0) * q, a = Math.max(0, Math.min(W / b - w, u * W / b - w / 2)); const y = flat(Math.floor(a), Math.ceil(w) + 1) + up, mark = /^m[A-Z]/.test(k); jobs.push([m, a, y, z, mark && set.rim, mark && set.paint]); });
   let at = 1, n = 0;
   while (!set && at < cols) {
     let k = list[n++ % list.length]; const air = k.endsWith('^'); if (air) k = k.slice(0, -1);
@@ -473,8 +473,8 @@ function skyline(c, seed, color, lift, list, set) {
     else if (k === 'felled') { const y = flat(at, 13); jobs.push(() => { R(at0, y, 1.5, 1); for (let q = 0; q < 14; q++) R(at0 + 1 + q * .5, y + 1 + Math.floor(q * .7) * .5, 1.5, 1.5); for (let a = -3; a <= 3; a++) for (let e = -3; e <= 3; e++) if (a * a + e * e < 9.5) R(at0 + 9.5 + a, y + 6 + e, 1, 1); }); jobs.at(-1).at = at; at += 15; }
     else if (k === 'tower' || k === 'gate') { const w = k === 'gate' ? 9 : 5, y = flat(at, w), t = (k === 'gate' ? 5 : 9) + Math.floor(r() * 2); jobs.push(() => { R(at0 + .5, y, w - 1, t); R(at0, y + t, w, 1); for (let q = 0; q < w; q += 2) R(at0 + q, y + t + 1, 1, 1); if (w === 5) { hole(at0 + 2, y + t - 3, 1, 1.5); R(at0 + 2, y + t + 2, .5, 3.5); R(at0 + 2.5, y + t + 4, 1.5, 1.5); } else { hole(at0 + 3, y, 3, 2.5); hole(at0 + 3.5, y + 2.5, 2, .5); } }); jobs.at(-1).at = at; at += w + 1 + Math.floor(r() * 2); }
   }
-  h.forEach((v, i) => R(i, 0, 1, v)); let at0 = 0;
-  jobs.forEach(j => { if (typeof j === 'function') { at0 = j.at; j(); } else { const [m, a, y, z, rim] = j, q = rim ? Math.max(1, Math.floor(b * z + .01)) : Math.round(b * z), W1 = m.reduce((n, l) => Math.max(n, l.length), 0), px = (ry, rx, e) => x.fillRect(Math.round(a * b) + rx * q - e, H - Math.round(y * b) - (m.length - ry) * q - e, q + 2 * e, q + 2 * e); if (rim) { x.fillStyle = rim[0]; m.forEach((row, ry) => [...row].forEach((ch, rx) => ch === '#' && px(ry, rx, Math.max(2, Math.round(b * .14))))); x.fillStyle = rim[2] || rim[0]; if (rim[1]) m.forEach((row, ry) => { for (let rx = row.indexOf('#'); rx < row.lastIndexOf('#'); rx++) if (row[rx] !== '#') px(ry, rx, 0); }); x.fillStyle = color; } m.forEach((row, ry) => [...row].forEach((ch, rx) => { if (ch === '#') x.fillRect(Math.round(a * b) + rx * q, H - Math.round(y * b) - (m.length - ry) * q, q, q); })); } });
+  h.forEach((v, i) => R(i, 0, 1, v)); let at0 = 0; if (set) jobs.sort((p, q) => !!p[4] - !!q[4]);
+  jobs.forEach(j => { if (typeof j === 'function') { at0 = j.at; j(); } else { const [m, a, y, z, rim, paint] = j, q = rim ? Math.max(1, Math.floor(b * z + .01)) : Math.round(b * z), W1 = m.reduce((n, l) => Math.max(n, l.length), 0), px = (ry, rx, e) => x.fillRect(Math.round(a * b) + rx * q - e, H - Math.round(y * b) - (m.length - ry) * q - e, q + 2 * e, q + 2 * e); if (paint) { const e = Math.max(2, Math.round(b * .16)), all = (t, c, g) => { x.fillStyle = c; m.forEach((row, ry) => [...row].forEach((ch, rx) => t(ch) && px(ry, rx, g))); }; all(ch => ch === '#' || ch === 'o', rim[0], e); all(ch => ch === 'o', color, 0); for (const k in paint) all(ch => ch === k, paint[k], 0); x.fillStyle = color; return; } if (rim) { x.fillStyle = rim[0]; m.forEach((row, ry) => [...row].forEach((ch, rx) => ch === '#' && px(ry, rx, Math.max(2, Math.round(b * .14))))); x.fillStyle = rim[2] || rim[0]; if (rim[1]) m.forEach((row, ry) => { for (let rx = row.indexOf('#'); rx < row.lastIndexOf('#'); rx++) if (row[rx] !== '#') px(ry, rx, 0); }); x.fillStyle = color; } m.forEach((row, ry) => [...row].forEach((ch, rx) => { if (ch === '#') x.fillRect(Math.round(a * b) + rx * q, H - Math.round(y * b) - (m.length - ry) * q, q, q); })); } });
 }
 function canopy(c, seed, kind, ink) {
   const [x, b, W] = sheet(c), r = rng(seed); x.fillStyle = ink; let h = 4;
@@ -490,10 +490,10 @@ const walls = [...document.querySelectorAll('.wall')].map((w, i) => {
   return {w, rock:w.querySelector('.rock'), back, front, out, i, th:THEMES[themeOf[w.id]]};
 });
 function drawWalls() {
-  walls.forEach(({w, back, front, out, i, th}) => {
-    skyline(back, 91 + i * 37, th.haze, 4, th.back, th.front && []); skyline(front, 17 + i * 53, th.ink, 0, th.list, th.front && Object.assign([...(small.matches ? th.small : th.front)], {rim:th.rim}));
-    front.style.top = back.style.top = innerHeight * .55 - front.height + 1 + 'px';
-    if (out.parentNode) { canopy(out, 7 + i * 11, th.hang, th.ink); walls[i].b = block(); out.style.top = w.offsetHeight - innerHeight * .55 - 1 + 'px'; }
+  walls.forEach(({w, rock, back, front, out, i, th}) => {
+    skyline(back, 91 + i * 37, th.haze, 4, th.back, th.front && []); skyline(front, 17 + i * 53, th.ink, 0, th.list, th.front && Object.assign([...(small.matches ? th.small : th.front)], {rim:th.rim, paint:th.paint}));
+    front.style.top = back.style.top = rock.offsetTop - front.height + 1 + 'px';
+    if (out.parentNode) { canopy(out, 7 + i * 11, th.hang, th.ink); walls[i].b = block(); out.style.top = rock.offsetTop + rock.offsetHeight - 1 + 'px'; }
   });
 }
 
@@ -531,6 +531,16 @@ const letterAt = e => { if (active || !intro || !openingDone) return -1; const f
 addEventListener('scroll', () => { if (scrollY > 8) endOpening(); }, {passive:true});
 $('top').addEventListener('pointermove', e => $('top').classList.toggle('letters', letterAt(e) >= 0));
 $('top').addEventListener('click', e => { const i = letterAt(e); if (i >= 0 && !e.target.closest('a,button')) { intro.hit(i); feel.fire('note', i); feel.fire('place'); } });
+/* The texts leave before the blocks arrive, and come back only after the blocks have passed, so nothing is ever drawn over them. */
+const stage = document.querySelector('.stage'), resume = document.querySelector('.cv'), part = v => Math.max(0, Math.min(1, v)), smooth = v => v * v * (3 - 2 * v);
+function clearWay(tops) {
+  const H = stage.clientHeight, y = scrollY, on = y > 4;
+  const a = 1 - smooth(part((y - 4) / (H * .13))); resume.style.transition = on ? 'none' : ''; resume.style.opacity = on ? a : ''; resume.style.transform = on ? `translateY(${(a - 1) * 40}px)` : '';
+  $('top').style.setProperty('--dusk', smooth(part((y / H - .12) / .55)) * .94);
+  if (!active || hidden) return; const s = scenes[active], from = s.querySelector('.from'), before = walls[active - 1], next = walls[active]; if (!from || !next) return;
+  const leave = part((tops[active] - next.rock.offsetTop - H) / (H * .13)), low = tops[active - 1] + before.rock.offsetHeight + 8 * block(), enter = innerWidth > 820 ? part((H * .5 - low) / (H * .2)) : part((from.offsetTop + 30 - low) / (H * .12)), v = smooth(Math.min(leave, enter));
+  s.style.setProperty('--in', v); s.classList.toggle('away', v < .4);
+}
 function onScroll() {
   let n = 0; const tops = walls.map(o => o.rock.getBoundingClientRect().top);
   tops.forEach((y, i) => { if (y <= 0) n = i + 1; if (y < innerHeight * 1.8 && studios[i]) studios[i].open(); });
@@ -542,6 +552,7 @@ function onScroll() {
   if (!still.matches) walls.forEach(({back}, i) => { const y = tops[i] - innerHeight * .55; if (y < innerHeight && y > -innerHeight) back.style.transform = `translateY(${Math.max(0, Math.min(1, y / innerHeight + .3)) * innerHeight * .12}px)`; });
   // The hanging blocks fade once the solid part has left, so no loose piece stays over the project.
   walls.forEach(({out, b}) => { if (out.parentNode) out.style.opacity = Math.max(0, Math.min(1, 1.6 + (out.getBoundingClientRect().top + 4 * b) / (innerHeight * .12))); });
+  clearWay(tops);
   if (!driftFrame) driftFrame = requestAnimationFrame(drawDrift);
   wake();
 }
@@ -569,8 +580,8 @@ if (!still.matches) document.querySelectorAll('[data-n]').forEach(n => { let t0 
 
 /* ---------- Start ---------- */
 hint.addEventListener('click', e => { e.preventDefault(); scrollTo({top:document.querySelector('.hold.long').offsetTop + innerHeight * .1, behavior:still.matches ? 'instant' : 'smooth'}); });
-let lastW = 0;
-function fit() { if (innerWidth !== lastW) { lastW = innerWidth; drawWalls(); openIntro(); } intro.size(); studios.forEach(s => s.cur?.size()); onScroll(); }
+let lastW = 0, lastT = 0;
+function fit() { const T = walls[0].rock.offsetTop; if (innerWidth !== lastW) { lastW = innerWidth; lastT = T; drawWalls(); openIntro(); } else if (T !== lastT) { lastT = T; drawWalls(); } intro.size(); studios.forEach(s => s.cur?.size()); onScroll(); }
 addEventListener('resize', fit); addEventListener('scroll', onScroll, {passive:true}); fit();
 const LIST = ['all','projects','all-work'];
 function toHash(h) { const id = decodeURIComponent(h.slice(1)), n = LIST.includes(id) ? $('list') : $(id); if (n) n.scrollIntoView({behavior:'instant'}); return n; }
