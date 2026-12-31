@@ -8,7 +8,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "10.5K downloads"
+      "10.6K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -146,7 +146,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "1.2K downloads"
+      "1.1K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -206,7 +206,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "727 downloads"
+      "728 downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -226,7 +226,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "330 downloads"
+      "332 downloads"
     ],
     "role": "Independent creator and developer",
     "links": [

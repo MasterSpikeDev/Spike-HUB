@@ -28,17 +28,17 @@ document.querySelectorAll('.arrive .btn').forEach(a => a.prepend(iconOf(a.href))
 const LOGO = {'Neon Sprout Studios':'studio-neon-sprout-2026.webp', 'Eternal Creations':'studio-eternal-creations.webp', 'Block Factory':'studio-block-factory.svg', 'Starfish Studios':'studio-starfish.svg'};
 const studios = [
   {root:'s1', name:'Neon Sprout Studios', items:[
-    {t:'Mystical Ocarina', scene:'ocarina', logo:'assets/scenes/ocarina-logo.webp', what:'Play melodies on an ocarina to cast magic, with a fairy that travels with you.', did:['Created and developed on my own','Playable melodies','Magical abilities','10.5K downloads']},
+    {t:'Mystical Ocarina', scene:'ocarina', logo:'assets/scenes/ocarina-logo.webp', what:'Play melodies on an ocarina to cast magic, with a fairy that travels with you.', did:['Created and developed on my own','Playable melodies','Magical abilities','10.6K downloads']},
     {t:'Explorer Texture Pack', scene:'explorer', logo:'assets/logos/explorer.webp', what:'A visual overhaul that keeps the familiar style of Minecraft. Move across the image to see the same place with and without the pack.', did:['Pack creation and visual direction','Implementation and maintenance','44K downloads']},
     {t:'Super Sky Block', scene:'sky', logo:'assets/logos/sky.webp', what:'A SkyBlock adventure across themed islands.', did:['Island challenges','Shop progression','14.6K downloads']},
     {t:'Sheikah Legacy', scene:'castle', logo:'assets/logos/castle.webp', what:'A fantasy adventure map with exploration, puzzles and combat.', did:['Map direction and level design','Gameplay systems','3.1K downloads']},
     {t:'Beautiful Beds Texture Pack', scene:'bed', logo:'assets/logos/bed.webp', what:'Sixteen custom bed designs inspired by mobs and biomes. Click the bed to change the sheets.', did:['Original textures','Pack development','31.2K downloads']},
     {t:'Breath of the Nature', scene:'breath', logo:'assets/logos/breath.webp', what:'Plants and leaves that move with the wind. Move the pointer to blow on them. They are the real animated textures of the pack.', did:['Animated vegetation','Environmental visuals','21.4K downloads']},
-    {t:'Crazy Chest', scene:'chest', what:'An animated chest companion that follows you with portable storage.', did:['Companion entity','Portable storage','727 downloads']},
-    {t:'Rainbow Wool Harvest', scene:'sheep', logo:'assets/logos/sheep.webp', what:'Shear a jeb_ sheep, the one that cycles through every color, to collect rainbow wool and decorative blocks.', did:['Wool harvesting mechanic','Animated decorative block','1.2K downloads']},
+    {t:'Crazy Chest', scene:'chest', what:'An animated chest companion that follows you with portable storage.', did:['Companion entity','Portable storage','728 downloads']},
+    {t:'Rainbow Wool Harvest', scene:'sheep', logo:'assets/logos/sheep.webp', what:'Shear a jeb_ sheep, the one that cycles through every color, to collect rainbow wool and decorative blocks.', did:['Wool harvesting mechanic','Animated decorative block','1.1K downloads']},
     {t:'Prision Portable: Magic Prison for Mobs', h:'Prision Portable', scene:'prison', logo:'assets/logos/prison.webp', what:'Capture a mob, carry it in your hand and release it somewhere else. Each tier holds stronger mobs, from animals to bosses.', did:['Entity capture and transport','Three prison tiers','1K downloads']},
     {t:'Triforce Texture Pack', scene:'tri', what:'Zelda-inspired visual customization for Minecraft.', did:['Items, shield and interface','Pack development','1.7K downloads']},
-    {t:'Better Fireflys', scene:'firefly', logo:'assets/logos/firefly.webp', what:'Colorful firefly particles for the night.', did:['Particle effects','330 downloads']}]},
+    {t:'Better Fireflys', scene:'firefly', logo:'assets/logos/firefly.webp', what:'Colorful firefly particles for the night.', did:['Particle effects','332 downloads']}]},
   {root:'s2', name:'Eternal Creations', items:[
     {t:'Item Physics & More Add-On', h:'Item Physics', scene:'tree', logo:'assets/logos/tree.webp', what:'Realistic items, falling trees and clean mob deaths, all adjustable in the settings.', did:['3D item mechanics built with the Script API','Precise tree-felling system','Death and animation mechanics','User interface and debugging']},
     {t:'Vibrant Adventures', scene:'va', logo:'assets/logos/va.webp', what:'An adventure world made to celebrate Vibrant Visuals.', did:['Mini-game and quest systems','Interactive NPCs','Gameplay logic and testing']},
@@ -594,11 +594,11 @@ addEventListener('hashchange', () => toHash(location.hash));
 if (location.hash.length > 1) { toHash(location.hash); let moved = 0; ['wheel','touchstart','keydown'].forEach(k => addEventListener(k, () => moved = 1, {once:true, passive:true})); [document.fonts?.ready, new Promise(r => addEventListener('load', r))].forEach(q => q?.then(() => setTimeout(() => moved || toHash(location.hash), 60))); }
 (window.requestIdleCallback || setTimeout)(() => studios[0].open());
 
-/* ---------- Downloads: written every day by .github/workflows/downloads.yml. Without the file, the numbers above stay ---------- */
+/* ---------- Downloads: the numbers of assets/data/downloads.json. Without the file, the ones above stay ---------- */
 fetch('assets/data/downloads.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
-  if (!j?.projects) return; const nice = n => (n < 1000 ? n : n < 1e6 ? String(Math.floor(n / 100) / 10) + 'K' : String(Math.floor(n / 1e5) / 10) + 'M') + ' downloads'; let sum = 0;
-  studios[0].items.forEach(it => { const n = j.projects[it.t]?.downloads; if (!(n > 0)) return; sum += n; const now = nice(n), swap = a => { const i = (a || []).findIndex(x => / downloads$/.test(x)); if (i < 0) return; const old = a[i]; a[i] = now; return old; }, old = swap(it.did); swap(it.p?.tags); if (!old || old === now) return;
-    document.querySelectorAll('#s1 li').forEach(e => { if (!e.children.length && e.textContent === old) e.textContent = now; });
-    [...$('rows').children].forEach(r => { if (r.querySelector('h3')?.textContent === it.t) { const m = r.querySelector('small'); m.textContent = m.textContent.replace(old, now); } }); });
-  const k = Math.floor(sum / 1000), d = $('dl'); if (k > +d.dataset.n) { d.dataset.n = k; if (d.textContent !== '0') d.textContent = k; }
+  if (!j?.projects) return; const nice = n => (n < 1000 ? n : n < 1e6 ? String(Math.floor(n / 100) / 10) + 'K' : String(Math.floor(n / 1e5) / 10) + 'M') + ' downloads';
+  studios[0].items.forEach(it => { const n = j.projects[it.t]?.downloads; if (!(n > 0)) return; const now = nice(n), swap = a => { const i = (a || []).findIndex(x => / downloads$/.test(x)); if (i < 0) return; const old = a[i]; a[i] = now; return old; }, old = swap(it.did); swap(it.p?.tags);
+    [...$('rows').children].forEach(r => { if (r.querySelector('h3')?.textContent === it.t) { const m = r.querySelector('small'); m.textContent = m.textContent.replace(/[\d.]+[KM]? downloads/, now); } });
+    if (old && old !== now) document.querySelectorAll('#s1 li').forEach(e => { if (!e.children.length && e.textContent === old) e.textContent = now; }); });
+  const k = Math.floor((j.total || 0) / 1000), d = $('dl'); if (k > +d.dataset.n) { d.dataset.n = k; if (d.textContent !== '0') d.textContent = k; }
 }).catch(() => {});
