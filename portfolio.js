@@ -259,10 +259,11 @@ const FILM = {
   intro:{ratio:16 / 9, letters:[[20.1,7.8,9.9,17.4],[30.9,7.8,7.3,17.4],[38.4,18.7,3.9,6.5],[44.6,7.8,8.0,17.4],[52.5,7.8,8.3,17.4],[60.3,7.8,4.6,17.4],[64.2,7.8,8.9,17.4],[72.1,7.8,9.3,17.4]], drop:[84.6,66.4], lava:[95.1,53.0], hole:[38.6,15.1]},
   introp:{ratio:1 / 2, letters:[[10.1,18.6,13.9,6.7],[24.5,18.6,10.2,6.7],[34.8,22.8,5.2,2.5],[42.8,18.6,10.5,6.7],[53.3,18.6,10.7,6.7],[63.7,18.6,5.6,6.7],[69.0,18.6,11.0,6.7],[79.5,18.6,11.2,6.7]], drop:[81.5,58.9], lava:[90.4,49.8], hole:[40.7,27.2]}
 }, FIRST = .3, INFO = 6.87, OPEN = 'assets/opening/', root = document.documentElement;
-let openingDone = still.matches || location.hash.length > 1; try { openingDone ||= sessionStorage.getItem('spike-open') === '1'; } catch {}
+let openingDone = still.matches || location.hash.length > 1; const again = /[?&]intro\b/.test(location.search); try { openingDone ||= !again && localStorage.getItem('spike-open') === '1'; } catch {}
+const seenOpening = () => { try { localStorage.setItem('spike-open', '1'); } catch {} };
 const wasOpen = openingDone;
 function endOpening() {
-  if (openingDone) return; openingDone = true; $('top').classList.remove('opening'); root.classList.remove('film'); begin.remove(); skip.remove(); try { sessionStorage.setItem('spike-open', '1'); } catch {}
+  if (openingDone) return; openingDone = true; $('top').classList.remove('opening'); root.classList.remove('film'); begin.remove(); skip.remove(); seenOpening();
   feel.score(-1); intro?.live();
 }
 const begin = el('button', 'begin'), skip = el('button', 'skip', 'Skip'); begin.type = skip.type = 'button'; begin.innerHTML = '<svg viewBox="0 0 11 11" width="22" height="22" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 4h2v3H0zM2 3h1v5H2zM3 2h1v7H3zM4 1h1v9H4zM6 4h1v3H6zM8 2h1v1H8zM9 3h1v5H9zM8 8h1v1H8z"/></svg><span>Click to start</span>';
@@ -288,7 +289,7 @@ function buildOpening(name) {
     let asked = 0, playing = 0; const go = () => { if (playing || openingDone) return; playing = 1; main.currentTime = 0; main.play().then(() => { begin.classList.add('gone'); }).catch(endOpening); };
     const enough = () => main.readyState >= 4 || (main.readyState >= 3 && performance.now() - asked > 1000);
     // The film only starts with a click or a tap, on the button or on the empty screen. After that, if it does not come, the page opens anyway.
-    const start = async () => { if (asked || openingDone) return; asked = performance.now(); begin.disabled = true; feel.start(); setTimeout(() => { if (!playing) begin.lastChild.textContent = 'Loading'; }, 700); await feel.loaded(); heard = 1; };
+    const start = async () => { if (asked || openingDone) return; asked = performance.now(); seenOpening(); begin.disabled = true; feel.start(); setTimeout(() => { if (!playing) begin.lastChild.textContent = 'Loading'; }, 700); await feel.loaded(); heard = 1; };
     let heard = 0; begin.onclick = start; $('top').addEventListener('click', e => { if (!openingDone && !e.target.closest('a,button')) start(); });
     const wait = setInterval(() => { if (openingDone || main?.currentTime > FIRST + .2 && playing) return clearInterval(wait); if (!asked) return; const T = performance.now() - asked; if (!playing && heard && (enough() || T > 2500)) go(); else if (T > 9000) endOpening(); }, 60);
   };
