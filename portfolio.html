@@ -246,10 +246,12 @@ button{font:inherit;color:inherit}
 .reel{bottom:calc(var(--bar) + clamp(20px,4vh,42px))}
 @media(max-width:820px){.panel{padding-bottom:calc(var(--bar) + 88px)}.reel{bottom:calc(var(--bar) + 16px)}.key{flex:none}}
 @media(max-width:820px) and (max-height:740px){.panel{gap:6px}.panel h2 img{max-height:74px}.links{gap:4px}.btn{font-size:1.16rem;padding:7px 9px 11px}.links .ic{width:18px;height:auto}.what{font-size:.92rem;line-height:1.35}.did li{font-size:.88rem;margin-top:0}}
-.status{display:flex;align-items:center;gap:10px;margin:0 auto;padding:9px 14px 13px;font:400 1.35rem/1 Jersey,sans-serif;color:#eafff0;background:#0d3b14;border:2px solid #000;box-shadow:inset 0 0 0 2px #39d353,0 0 18px rgba(57,211,83,.45);white-space:nowrap}
+.status{display:flex;align-items:center;gap:10px;margin:0 8px 0 auto;padding:5px 12px 8px;font:400 1.3rem/1 Jersey,sans-serif;color:#eafff0;background:#0d3b14;border:2px solid #000;box-shadow:inset 0 0 0 2px #39d353,0 0 10px rgba(57,211,83,.35);white-space:nowrap}
 .status::before{content:"";width:11px;height:11px;background:#4dff6a;box-shadow:0 0 8px #4dff6a}.status .no{display:none}
-[data-available=no] .status{color:#ffecec;background:#4a0d10;box-shadow:inset 0 0 0 2px #ff4148,0 0 18px rgba(255,65,72,.45)}[data-available=no] .status::before{background:#ff4b52;box-shadow:0 0 8px #ff4b52}[data-available=no] .status .yes{display:none}[data-available=no] .status .no{display:inline}
-@media(max-width:820px){.status{position:absolute;left:50%;translate:-50%;top:72px;padding:6px 11px 9px;font-size:1.15rem;transition:opacity .3s}.past .status{opacity:0;visibility:hidden}}
+[data-available=no] .status{color:#ffecec;background:#4a0d10;box-shadow:inset 0 0 0 2px #ff4148,0 0 10px rgba(255,65,72,.35)}[data-available=no] .status::before{background:#ff4b52;box-shadow:0 0 8px #ff4b52}[data-available=no] .status .yes{display:none}[data-available=no] .status .no{display:inline}
+.nav .status+.list{margin-left:0}
+@media(min-width:821px){.nav{padding-top:10px}}
+@media(max-width:820px){.status{margin:0;position:absolute;left:50%;translate:-50%;top:72px;padding:6px 11px 9px;font-size:1.15rem;transition:opacity .3s}.past .status{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
