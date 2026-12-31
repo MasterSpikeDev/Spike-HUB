@@ -8,7 +8,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "7.2K downloads"
+      "10.5K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -33,7 +33,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "36.6K downloads"
+      "44K downloads"
     ],
     "role": "Independent pack creation, visual direction, implementation and maintenance.",
     "links": [
@@ -57,7 +57,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "30.6K downloads"
+      "31.2K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -77,7 +77,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Map",
-      "13K downloads"
+      "14.6K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -97,7 +97,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Map",
-      "2.6K downloads"
+      "3.1K downloads"
     ],
     "role": "Independent direction and development of the map, systems, level design and player experience.",
     "links": [
@@ -126,7 +126,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "7.5K downloads"
+      "21.4K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -146,7 +146,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "1K downloads"
+      "1.2K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -166,7 +166,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "1.4K downloads"
+      "1.7K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -186,7 +186,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "954 downloads"
+      "1K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -206,7 +206,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "665 downloads"
+      "727 downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -226,7 +226,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "286 downloads"
+      "330 downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -283,7 +283,7 @@ window.POSTS = [
       "Java Edition",
       "Bedrock Edition"
     ],
-    "role": "Project contributor.",
+    "role": "Contributed to development.",
     "links": [],
     "videos": []
   },

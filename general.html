@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Samuel Victor (Mr. Spike). Web development, Discord bots and storytelling.">
+<meta name="theme-color" content="#0a0a0a">
+<title>Mr. Spike — General Portfolio</title>
+<link rel="icon" type="image/png" href="assets/icons/spike-hub-tab-icon.png">
+<style>
+  :root{--paper:#0a0a0a;--ink:#f5f5f5;--accent:#5fe14b;--grass:#5fe14b;--acc:#5fe14b;--muted:#a3a3a3;--line:#2e2e2e;--max:1480px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color-scheme:dark;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+  .shell{width:min(100%,var(--max));margin:0 auto;padding-inline:clamp(22px,5.5vw,88px)}
+  .skip{position:absolute;top:-100px;left:20px;background:var(--ink);color:var(--paper);padding:12px;z-index:5}
+  .skip:focus{top:16px}
+  header{border-bottom:1px solid var(--line)}
+  .masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+  .wordmark{font-weight:900;letter-spacing:-.06em;font-size:1.22rem;white-space:nowrap}
+  .wordmark i{display:inline-block;width:.67em;height:.67em;background:var(--accent);margin-left:5px;vertical-align:baseline}
+  .nav{display:flex;align-items:center;gap:clamp(15px,3vw,38px);font-size:.83rem;font-weight:700;letter-spacing:.025em}
+  .nav a:hover{text-decoration:underline;text-underline-offset:6px}
+  .hero{padding-block:clamp(45px,8vw,110px) clamp(45px,6vw,85px)}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .hero h1{font-size:clamp(4.4rem,14.7vw,14rem);line-height:.74;letter-spacing:-.095em;font-weight:900;margin:0 0 0 -.055em;max-width:100%;overflow-wrap:normal}
+  .hero h1 span{display:block}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero-side{border:1px solid var(--line);width:clamp(104px,19vw,260px);aspect-ratio:1;position:relative;flex-shrink:0;margin:12px 0 0 0;background:#161616;overflow:hidden;isolation:isolate}
+  .hero-side::before{content:"";position:absolute;width:89%;height:30%;background:var(--accent);transform:rotate(-45deg);left:6%;top:35%}
+  .hero-side::after{content:"";position:absolute;width:35%;height:35%;background:var(--paper);top:0;right:0}
+  .hero-side span{position:absolute;bottom:13px;left:14px;color:var(--ink);font-size:.65rem;letter-spacing:.13em;font-weight:700}
+  .hero-bottom{display:grid;grid-template-columns:1.4fr .85fr;gap:clamp(24px,7vw,90px);align-items:end;margin-top:clamp(36px,6vw,76px);border-top:1px solid var(--line);padding-top:25px}
+  .statement{font-size:clamp(1.7rem,3.5vw,3.5rem);letter-spacing:-.055em;line-height:1.06;font-weight:800;max-width:780px;margin:0}
+  .intro{font-size:clamp(.95rem,1.45vw,1.15rem);line-height:1.52;color:var(--muted);max-width:440px;margin:0}
+  .section-head{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-top:1px solid var(--ink);font-size:.92rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+  .section-head h2{font:inherit;margin:0}
+  .section-head span{color:var(--muted);font-size:.72rem}
+  .venture{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.55fr) auto;gap:clamp(22px,5vw,72px);align-items:center;min-height:clamp(190px,22vw,310px);padding-block:30px;border-top:1px solid var(--line);position:relative;transition:background .2s,padding .2s}
+  .venture:hover{background:#161616}
+  .venture:last-child{border-bottom:1px solid var(--line)}
+  .venture-title{display:flex;flex-direction:column;gap:8px}
+  .venture small{font-size:.73rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.11em}
+  .venture h3{font-size:clamp(2.25rem,6.8vw,6.5rem);line-height:.87;letter-spacing:-.075em;margin:0;font-weight:900}
+  .venture p{font-size:clamp(.96rem,1.65vw,1.24rem);line-height:1.43;color:var(--muted);margin:0}
+  .venture-text{display:grid;gap:20px}
+  .visit{color:var(--accent);font-size:.81rem;font-weight:800;text-transform:uppercase;letter-spacing:.055em;display:inline-flex;align-items:center;gap:8px}
+  .visit::after{content:"↗";font-size:1.25rem;transition:transform .2s}
+  .venture:hover .visit::after{transform:translate(4px,-4px)}
+  .thumb{width:clamp(110px,16vw,215px);height:auto;aspect-ratio:1;object-fit:cover;background:#161616;display:block;filter:grayscale(1);transition:filter .25s}
+  .venture:hover .thumb{filter:none}
+  .thumb-mark{display:grid;place-content:center;border:1px solid var(--line);font-size:clamp(2rem,4.5vw,4rem);font-weight:900;letter-spacing:-.08em}
+  .soon{color:var(--muted)}
+  .visit.soon::after{content:none}
+  .socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0;padding:0;list-style:none}
+  .socials li{background:var(--paper)}
+  .socials li>*{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:clamp(18px,2.4vw,30px);font-size:clamp(1.05rem,2vw,1.6rem);font-weight:800;letter-spacing:-.04em;transition:background .2s,color .2s}
+  .socials a:hover small{color:inherit}
+  .socials a:hover{background:var(--accent);color:var(--paper)}
+  .socials small{font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .socials span{color:var(--muted)}
+  #social{margin-top:clamp(50px,7vw,96px)}
+  .thumb-ghost{object-fit:contain;background:#f5f5f5;padding:8%}
+  footer{border-top:1px solid var(--line);margin-top:clamp(50px,8vw,108px)}
+  .footer-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding-block:36px 45px}
+  footer p{font-size:.78rem;color:var(--muted);margin:7px 0 0}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.8rem;font-weight:700}
+  footer a:hover{text-decoration:underline}
+  .hero-stage{position:relative;overflow:hidden}
+  #field{position:absolute;inset:0;width:100%;height:100%}
+  .hero-stage .shell{position:relative}
+  .hero h1 b{display:inline-block;font-weight:inherit}
+  .ticker{overflow:hidden;border-block:1px solid var(--line);margin-bottom:clamp(40px,6vw,80px)}
+  .ticker div{display:flex;width:max-content}
+  .ticker span{padding:16px 0;margin-right:56px;font-weight:800;letter-spacing:-.03em;font-size:1.05rem;white-space:nowrap}
+  .ticker span:nth-child(even){color:var(--muted)}
+  a.venture{isolation:isolate}
+  a.venture::before{content:"";position:absolute;inset:0 calc(var(--bleed,24px)*-1);background:var(--accent);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  @media(hover:hover){
+    .venture:hover{background:none}
+    a.venture:hover::before{transform:scaleY(1)}
+    a.venture:hover{color:var(--paper)}
+    a.venture:hover p,a.venture:hover small{color:#182415}
+    a.venture:hover .visit{color:var(--paper)}
+    a.venture h3,a.venture .thumb{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .25s}
+    a.venture:hover h3{transform:translateX(10px)}
+    a.venture:hover .thumb{transform:rotate(-3deg) scale(1.04)}
+    a.venture:hover .thumb-mark{color:var(--ink)}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .hero h1 b{animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*55ms)}
+    .hero-side::before{animation:slash 1s .45s cubic-bezier(.16,1,.3,1) both}
+    .ticker div{animation:slide 60s linear infinite}
+    .ticker:hover div{animation-play-state:paused}
+    .js .reveal{opacity:0;transform:translateY(34px)}
+    .js .reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.16,1,.3,1)}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(.45em) rotate(6deg)}}
+  @keyframes slash{from{transform:translate(-120%,120%) rotate(-45deg)}}
+  @keyframes slide{to{transform:translateX(-25%)}}
+  @media(max-width:850px){
+    .hero h1{font-size:clamp(3.8rem,15vw,9rem)}
+    .hero-side{border:1px solid var(--line);width:18vw;min-width:80px}
+    .hero-side span{display:none}
+    .hero-bottom{grid-template-columns:1fr;gap:18px}
+    .venture{grid-template-columns:minmax(0,1fr) auto;gap:16px 25px;padding-block:26px}
+    .venture-title{grid-column:1}
+    .venture-text{grid-column:1;grid-row:2;gap:12px}
+    .thumb{grid-column:2;grid-row:1/3;width:clamp(90px,24vw,170px)}
+    .venture h3{font-size:clamp(2.5rem,8.5vw,5rem)}
+  }
+  @media(max-width:480px){
+    .masthead{min-height:64px;gap:12px}
+    .wordmark{font-size:1.05rem}
+    .nav{gap:13px;font-size:.74rem}
+    .nav a[href="#explore"]{display:none}
+    .venture h3{overflow-wrap:break-word}
+    .nav .github-link{display:none}
+    .hero-top{gap:6px}
+    .hero h1{font-size:clamp(3.05rem,14.4vw,4.5rem)}
+    .hero-side{min-width:63px;width:18vw;margin-top:0}
+    .venture{gap:14px}
+    .venture h3{font-size:clamp(2.15rem,9.5vw,3.2rem)}
+    .thumb{width:88px}
+    .footer-inner{align-items:flex-start;flex-direction:column}
+    .socials{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .socials li>*{padding:16px 14px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  .hero h1.small{font-size:clamp(3.1rem,10.5vw,9.5rem);line-height:.84;letter-spacing:-.075em}
+  .tech{font-size:.88rem!important}
+  .venture h3{font-size:clamp(2rem,4.6vw,4.4rem)}
+  .mail{display:inline-block;font-size:clamp(1.2rem,4.4vw,3.6rem);font-weight:900;letter-spacing:-.05em;padding-block:34px;overflow-wrap:anywhere}
+  .mail:hover{text-decoration:underline;text-underline-offset:8px}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="shell masthead">
+  <a class="wordmark" href="./" aria-label="Mr. Spike, back to the hub">MR. SPIKE<i aria-hidden="true"></i></a>
+  <nav class="nav" aria-label="Main navigation"><a href="./">Hub</a><a href="portfolio.html">Minecraft</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero-stage"><canvas id="field" aria-hidden="true"></canvas><div class="shell hero">
+    <h1 class="small">Web, bots and stories.</h1>
+    <div class="hero-bottom"><p class="statement">Work beyond Minecraft.</p><p class="intro">I'm Samuel Victor, also known as Mr. Spike. Besides game development, I build websites and Discord bots, and I write.</p></div>
+  </div></section>
+  <section class="shell" id="work" aria-labelledby="work-title">
+    <div class="section-head"><h2 id="work-title">Projects</h2></div>
+    <a class="venture" href="pages/project-ghost/ghost.html">
+      <div class="venture-title"><small>Light novel and website</small><h3>Project Ghost</h3></div>
+      <div class="venture-text"><p>A supernatural story in Portuguese, with its own site for reading chapters, meeting the cast and exploring the artwork.</p><p class="tech">HTML, CSS, JavaScript</p><span class="visit">Visit the site</span></div>
+      <img class="thumb thumb-ghost" src="pages/project-ghost/assets/images/website/logo_new_1.png" alt="" width="215" height="215" loading="lazy">
+    </a>
+    <div class="venture">
+      <div class="venture-title"><small>Automation</small><h3>Discord bots</h3></div>
+      <div class="venture-text"><p>Community bots, including a Secret Santa organizer that collects preferences and sends each result privately, and an AI chat bot.</p><p class="tech">Node.js, Python, discord.py</p></div>
+      <div class="thumb thumb-mark" aria-hidden="true">/bot</div>
+    </div>
+  </section>
+  <section class="shell" id="skills" aria-labelledby="skills-title" style="margin-top:clamp(50px,7vw,96px)">
+    <div class="section-head"><h2 id="skills-title">Skills</h2><span>Studying Systems Analysis and Development</span></div>
+    <ul class="socials"><li><span>JavaScript<small>since 2023</small></span></li><li><span>Minecraft<small>since 2023</small></span></li><li><span>TypeScript<small>since 2025</small></span></li><li><span>Python<small>since 2025</small></span></li><li><span>HTML<small>since 2025</small></span></li><li><span>Discord bots<small>since 2025</small></span></li></ul>
+  </section>
+  <section class="shell" id="contact" aria-labelledby="contact-title" style="margin-top:clamp(50px,7vw,96px)">
+    <div class="section-head"><h2 id="contact-title">Contact</h2><span>Remote, from Brazil</span></div>
+    <a class="mail" href="mailto:spikestudios8@gmail.com">spikestudios8@gmail.com</a>
+  </section>
+</main>
+<footer>
+  <div class="shell footer-inner">
+    <div><a class="wordmark" href="./">MR. SPIKE<i aria-hidden="true"></i></a><p>© <span id="year"></span> Samuel Victor · Brazil</p></div>
+    <div class="footer-links"><a href="mailto:spikestudios8@gmail.com">Contact</a><a href="https://github.com/MasterSpikeDev">GitHub ↗</a><a href="https://www.linkedin.com/in/samuel-victor-b08725289">LinkedIn ↗</a></div>
+  </div>
+</footer>
+<script src="feel.js"></script>
+<script>
+// Scroll reveals. Content stays visible without JavaScript or with reduced motion.
+const items = document.querySelectorAll('.venture,.socials,.section-head');
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), {rootMargin:'0px 0px -8% 0px'});
+  items.forEach(el => { el.classList.add('reveal'); seen.observe(el); });
+}
+// Block field behind the name: squares light up around the pointer and in a slow wave.
+(() => {
+  const canvas = document.getElementById('field'), stage = canvas.parentElement, ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), size = 38;
+  let w, h, mx = -999, my = -999, visible = true, frame = 0, last = 0;
+  function fit() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = stage.clientWidth; h = stage.clientHeight;
+    canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d,0,0,d,0,0);
+    draw(1200);
+  }
+  function draw(t) {
+    ctx.clearRect(0,0,w,h);
+    for (let y = 0; y < h; y += size) for (let x = 0; x < w; x += size) {
+      const wave = Math.max(0, Math.sin(x*.006 + y*.011 - t*.0009) - .72) * .3;
+      const near = Math.max(0, 1 - Math.hypot(x + size/2 - mx, y + size/2 - my) / 190) * .26;
+      const a = wave + near;
+      if (a > .008) { ctx.fillStyle = (near > .02 ? 'rgba(95,225,75,' : 'rgba(255,255,255,') + a.toFixed(3) + ')'; ctx.fillRect(x+1,y+1,size-2,size-2); }
+    }
+  }
+  function loop(t) {
+    frame = 0;
+    if (t - last > 32) { draw(t); last = t; }
+    start();
+  }
+  function start() { if (!frame && visible && !still.matches) frame = requestAnimationFrame(loop); }
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  stage.addEventListener('pointerleave', () => { mx = my = -999; });
+  addEventListener('resize', fit);
+  still.addEventListener('change', start);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) start(); else { cancelAnimationFrame(frame); frame = 0; }
+  }).observe(stage);
+  fit(); start();
+})();
+document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
