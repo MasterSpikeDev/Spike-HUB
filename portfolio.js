@@ -285,11 +285,12 @@ function buildOpening(name) {
     main = vid(name + '.mp4', false); main.className = 'mn'; main.poster = OPEN + name + '-first.webp'; main.currentTime = FIRST; cam.append(main); w.main = main;
     loop = vid(name + '-loop.mp4', true); loop.className = 'lp'; loop.preload = 'metadata'; last.after(loop);
     main.addEventListener('ended', () => { endOpening(); }); main.addEventListener('error', endOpening); main.addEventListener('canplaythrough', () => { loop.preload = 'auto'; }, {once:true});
-    let asked = 0, playing = 0; const t0 = performance.now(), go = () => { if (playing || openingDone) return; playing = 1; main.currentTime = 0; main.play().then(() => { begin.classList.toggle('mini', !feel.ready()); begin.lastChild.textContent = 'Sound on'; if (feel.ready()) begin.classList.add('gone'); }).catch(endOpening); };
-    const enough = () => main.readyState >= 4 || (main.readyState >= 3 && performance.now() - t0 > 3000);
-    begin.onclick = async () => { feel.start(); await feel.loaded(); asked = 1; if (playing) begin.classList.add('gone'); };
-    // Starts with a click, or on its own and without sound. If the film does not come, the page opens right away.
-    const wait = setInterval(() => { const T = performance.now() - t0; if (openingDone || playing) return clearInterval(wait); if ((asked || T > 2800 || feel.ready()) && enough()) go(); else if (T > 9000) endOpening(); }, 60);
+    let asked = 0, playing = 0; const go = () => { if (playing || openingDone) return; playing = 1; main.currentTime = 0; main.play().then(() => { begin.classList.add('gone'); }).catch(endOpening); };
+    const enough = () => main.readyState >= 4 || (main.readyState >= 3 && performance.now() - asked > 1000);
+    // The film only starts with a click or a tap, on the button or on the empty screen. After that, if it does not come, the page opens anyway.
+    const start = async () => { if (asked || openingDone) return; asked = performance.now(); begin.disabled = true; feel.start(); setTimeout(() => { if (!playing) begin.lastChild.textContent = 'Loading'; }, 700); await feel.loaded(); heard = 1; };
+    let heard = 0; begin.onclick = start; $('top').addEventListener('click', e => { if (!openingDone && !e.target.closest('a,button')) start(); });
+    const wait = setInterval(() => { if (openingDone || main?.currentTime > FIRST + .2 && playing) return clearInterval(wait); if (!asked) return; const T = performance.now() - asked; if (!playing && heard && (enough() || T > 2500)) go(); else if (T > 9000) endOpening(); }, 60);
   };
   function addBats(t) { const n = 1 + Math.floor(Math.random() * 3), dir = Math.random() < .5 ? 1 : -1, hole = Math.random() < .45, deep = rand(.45, 1.15), y = rand(.12, .56), far = rand(.1, .55); for (let i = 0; i < n; i++) bats.push({t:t + i * rand(130, 340), d:rand(3000, 4600) / (.6 + deep * .4), s:deep * rand(.85, 1.1), dir, p:Math.random() * 6, a:hole ? [F.hole[0] / 100, F.hole[1] / 100] : [dir > 0 ? -.08 : 1.08, y + rand(-.05, .05)], c:[rand(.25, .75), y + rand(-.28, .22)], b:[dir > 0 ? 1.1 : -.1, far + rand(-.06, .06)], z:hole ? .2 : 1}); feel.fire('bats', dir > 0 ? -.5 : .5); }
   function chips(x, y, n, c, up = 1) { for (let i = 0; i < n; i++) bits.push({t:t1, x, y, vx:rand(-.09, .09), vy:-rand(.05, .3) * up, s:rand(3, 9), c:c[i % c.length], l:rand(500, 1000)}); }
