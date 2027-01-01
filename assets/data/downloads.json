@@ -1,28 +1,29 @@
 {
-  "updated": "2026-12-31T03:05:00.000Z", "author": 105333840, "total": 132000,
-  "profile": {"total": 132000, "sum": 130617},
+  "updated": "2027-01-01T15:05:00.000Z", "author": 105333840, "total": 133500,
+  "profile": {"total": 133500, "sum": 132157},
   "projects": {
-    "Mystical Ocarina": {"id": 1790169, "downloads": 10623},
-    "Explorer Texture Pack": {"id": 1681651, "downloads": 44051},
-    "Super Sky Block": {"id": 1682275, "downloads": 14688},
-    "Sheikah Legacy": {"id": 1682316, "downloads": 3100},
-    "Beautiful Beds Texture Pack": {"id": 1236044, "downloads": 31241},
-    "Breath of the Nature": {"id": 1682106, "downloads": 21406},
-    "Crazy Chest": {"id": 1682203, "downloads": 728},
-    "Rainbow Wool Harvest": {"id": 1685609, "downloads": 1179},
-    "Prision Portable: Magic Prison for Mobs": {"id": 1685546, "downloads": 1055},
-    "Triforce Texture Pack": {"id": 1685578, "downloads": 1726},
-    "Better Fireflys": {"id": 1685607, "downloads": 332}
+    "Mystical Ocarina": {"id": 1790169, "downloads": 10796},
+    "Explorer Texture Pack": {"id": 1681651, "downloads": 44713},
+    "Super Sky Block": {"id": 1682275, "downloads": 14884},
+    "Sheikah Legacy": {"id": 1682316, "downloads": 3147},
+    "Beautiful Beds Texture Pack": {"id": 1236044, "downloads": 31273},
+    "Breath of the Nature": {"id": 1682106, "downloads": 21567},
+    "Crazy Chest": {"id": 1682203, "downloads": 737},
+    "Rainbow Wool Harvest": {"id": 1685609, "downloads": 1182},
+    "Prision Portable: Magic Prison for Mobs": {"id": 1685546, "downloads": 1058},
+    "Triforce Texture Pack": {"id": 1685578, "downloads": 1744},
+    "Better Fireflys": {"id": 1685607, "downloads": 333}
   },
   "editions": {
-    "Super Sky Block: Java Edition": {"id": 1907594, "downloads": 175},
+    "Mystical Ocarina: Java Edition": {"id": 1906741, "downloads": 140},
+    "Super Sky Block: Java Edition": {"id": 1907594, "downloads": 225},
     "Crazy Chest: Java Edition": {"id": 1907910, "downloads": 47},
-    "Prision Portable: Java Edition": {"id": 1907932, "downloads": 55},
-    "Rainbow Wool Harvest: Java Edition": {"id": 1907964, "downloads": 56},
-    "Better Fireflys: Java Edition": {"id": 1908021, "downloads": 53},
-    "Breath of the Nature: Java Edition": {"id": 1908075, "downloads": 37},
-    "Explorer Texture Pack: Java Edition": {"id": 1908090, "downloads": 25},
-    "Triforce Texture Pack: Java Edition": {"id": 1908105, "downloads": 14},
-    "Beautiful Beds: Java Edition": {"id": 1908128, "downloads": 26}
+    "Prision Portable: Java Edition": {"id": 1907932, "downloads": 59},
+    "Rainbow Wool Harvest: Java Edition": {"id": 1907964, "downloads": 58},
+    "Better Fireflys: Java Edition": {"id": 1908021, "downloads": 54},
+    "Breath of the Nature: Java Edition": {"id": 1908075, "downloads": 47},
+    "Explorer Texture Pack: Java Edition": {"id": 1908090, "downloads": 39},
+    "Triforce Texture Pack: Java Edition": {"id": 1908105, "downloads": 18},
+    "Beautiful Beds: Java Edition": {"id": 1908128, "downloads": 36}
   }
 }

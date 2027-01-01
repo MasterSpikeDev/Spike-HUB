@@ -8,7 +8,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "10.6K downloads"
+      "10.7K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -33,7 +33,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "44K downloads"
+      "44.7K downloads"
     ],
     "role": "Independent pack creation, visual direction, implementation and maintenance.",
     "links": [
@@ -77,7 +77,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Map",
-      "14.6K downloads"
+      "14.8K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -126,7 +126,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "21.4K downloads"
+      "21.5K downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -206,7 +206,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Add-on",
-      "728 downloads"
+      "737 downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
@@ -226,7 +226,7 @@ window.POSTS = [
     "status": "Published",
     "tags": [
       "Texture pack",
-      "332 downloads"
+      "333 downloads"
     ],
     "role": "Independent creator and developer",
     "links": [
