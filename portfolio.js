@@ -56,7 +56,7 @@ const studios = [
     {t:"Archie's Dinos", scene:'archie', logo:'assets/logos/archie.webp', what:'A dinosaur experience for Java and Bedrock. Coming soon.', did:['Contributed to development']}]},
   ...(SHOW_BOSSES_RISE ? [{root:'s3', name:'Block Factory', items:[boss('bf1', 1), boss('bf4', 4), boss('bf7', 7)]}] : []),
   // Nothing from this studio is public yet. When a project is released, put it here like the ones above and remove the soon entry.
-  {root:'s4', name:'Starfish Studios', items:[{t:'Projects coming soon', scene:'reef', soon:1, what:'Nothing I worked on at Starfish Studios has been released yet. The projects will show up here as soon as they are public.', did:['Bedrock developer, contract','2026 to now'], links:[{label:'Visit website', href:'https://starfishstudios.com/'}]}]}
+  {root:'s4', name:'Starfish Studios', items:[{t:'Projects coming soon', scene:'reef', soon:1, what:'Nothing I worked on at Starfish Studios has been released yet. The projects will show up here as soon as they are public.', did:['Bedrock developer, contract','2026'], links:[{label:'Visit website', href:'https://starfishstudios.com/'}]}]}
 ];
 
 /* ---------- Scene builder ---------- */
